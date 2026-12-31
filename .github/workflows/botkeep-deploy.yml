@@ -1,0 +1,258 @@
+name: botkeep-deploy
+
+# Builds xrouter (Next.js standalone) and retries creating the Botkeep
+# workload until Botkeep has server capacity. Once a workload named
+# "xrouter" exists, every run is a no-op.
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   BOTKEEP_API_KEY          Botkeep developer API key
+#   XROUTER_INITIAL_PASSWORD admin password for the xrouter dashboard
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/botkeep-trigger']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: botkeep-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BOTKEEP_API_KEY: ${{ secrets.BOTKEEP_API_KEY }}
+      XROUTER_INITIAL_PASSWORD: ${{ secrets.XROUTER_INITIAL_PASSWORD }}
+      BK: https://api.botkeep.cloud/api/v1/developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync upstream johsua092-ui/xrouter
+        id: sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/johsua092-ui/xrouter.git
+          git fetch -q upstream main
+          BEFORE=$(git rev-parse HEAD)
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "already up to date with upstream"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git merge --no-edit upstream/main
+            git push origin HEAD:main
+            echo "merged upstream $(git rev-parse --short upstream/main)"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "main_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check secrets and existing workload
+        id: check
+        run: |
+          if [ -z "$BOTKEEP_API_KEY" ]; then echo "::error::BOTKEEP_API_KEY secret is not set"; exit 1; fi
+          if [ -z "$XROUTER_INITIAL_PASSWORD" ]; then echo "::error::XROUTER_INITIAL_PASSWORD secret is not set"; exit 1; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          req = urllib.request.Request(os.environ["BK"] + "/workloads",
+              headers={"Authorization": "Bearer " + os.environ["BOTKEEP_API_KEY"]})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              data = json.load(r)
+          items = data.get("data", data if isinstance(data, list) else [])
+          match = [w for w in items if isinstance(w, dict) and w.get("name") == "xrouter"]
+          exists = bool(match)
+          print("xrouter workload exists:", exists)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"exists={'true' if exists else 'false'}\n")
+              f.write(f"workload_id={match[0].get('id','') if match else ''}\n")
+          PY
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.exists != 'true' || steps.sync.outputs.changed == 'true'
+        with:
+          node-version: 24
+
+      - name: Build standalone
+        if: steps.check.outputs.exists != 'true' || steps.sync.outputs.changed == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -f .next/standalone/server.js
+          test -f .next/standalone/custom-server.js
+          du -sh .next/standalone
+
+      - name: Push build to botkeep-deploy branch
+        if: steps.check.outputs.exists != 'true' || steps.sync.outputs.changed == 'true'
+        run: |
+          rm -rf /tmp/deploy && mkdir -p /tmp/deploy
+          cp -a .next/standalone/. /tmp/deploy/
+          cat > /tmp/deploy/package.json <<'JSON'
+          {
+            "name": "xrouter-app",
+            "private": true,
+            "scripts": {
+              "start": "node --expose-gc --max-old-space-size=1024 custom-server.js"
+            }
+          }
+          JSON
+          cd /tmp/deploy
+          rm -rf .git
+          git init -q -b botkeep-deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "xrouter standalone build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" botkeep-deploy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Create or redeploy Botkeep workload (retry until capacity)
+        if: steps.check.outputs.exists != 'true' || steps.sync.outputs.changed == 'true'
+        env:
+          EXISTING_WORKLOAD_ID: ${{ steps.check.outputs.workload_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, secrets, time, urllib.request, urllib.error
+
+          BK = os.environ["BK"]
+          KEY = os.environ["BOTKEEP_API_KEY"]
+          RUN = os.environ.get("GITHUB_RUN_ID", "0")
+
+          def call(method, path, body=None, idem=None):
+              req = urllib.request.Request(BK + path, method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json",
+                           **({"Idempotency-Key": idem} if idem else {})})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  raw = e.read().decode("utf-8", "replace")
+                  try: return e.code, json.loads(raw)
+                  except Exception: return e.code, {"detail": raw[:500]}
+
+          existing_id = os.environ.get("EXISTING_WORKLOAD_ID", "")
+          if existing_id:
+              # Redeploy: ask Botkeep to sync the botkeep-deploy branch, then restart.
+              s, r = call("GET", f"/workloads/{existing_id}/github")
+              print("github source status:", s)
+              def find_rev(o):
+                  if isinstance(o, dict):
+                      for k, v in o.items():
+                          if k == "revision" and isinstance(v, str) and len(v) == 64:
+                              return v
+                          got = find_rev(v)
+                          if got: return got
+                  elif isinstance(o, list):
+                      for v in o:
+                          got = find_rev(v)
+                          if got: return got
+                  return None
+              rev = find_rev(r)
+              s, r = call("POST", f"/workloads/{existing_id}/github/inspect",
+                          {"repository": "https://github.com/froyoandroid/xrouter",
+                           "branch": "botkeep-deploy", "access": "public"},
+                          idem=f"xrouter-inspect-{RUN}")
+              print("github inspect status:", s)
+              rev = find_rev(r) or rev
+              if rev:
+                  s, r = call("POST", f"/workloads/{existing_id}/github/sync",
+                              {"repository": "https://github.com/froyoandroid/xrouter",
+                               "branch": "botkeep-deploy", "access": "public",
+                               "mode": "replace", "revision": rev,
+                               "confirmation": "sync", "requestId": f"xrouter-sync-{RUN}",
+                               "restart": True},
+                              idem=f"xrouter-sync-{RUN}")
+                  print("github sync status:", s)
+              else:
+                  print("no revision available for sync; trying redeploy action")
+                  s, r = call("POST", f"/workloads/{existing_id}/actions",
+                              {"action": "redeploy", "confirmRedeploy": True},
+                              idem=f"xrouter-redeploy-{RUN}")
+                  print("redeploy status:", s)
+              raise SystemExit(0)
+
+          payload = {
+              "name": "xrouter", "platform": "general",
+              "runtime": "nodejs", "runtimeVersion": "24",
+              "sourceType": "github",
+              "repository": "https://github.com/froyoandroid/xrouter",
+              "branch": "botkeep-deploy",
+              "startCommand": "sh -c 'PORT=${SERVER_PORT:-20128} exec npm start'",
+              "resources": {"memoryLimitMb": 2048, "cpuLimitPercent": 150, "storageLimitMb": 2048},
+          }
+          status, resp = call("POST", "/workloads", payload, idem=f"xrouter-create-{RUN}")
+          print("create status:", status)
+          if status == 503:
+              print("No Botkeep capacity yet; next scheduled run will retry.")
+              raise SystemExit(0)
+          if status not in (200, 201, 202):
+              raise SystemExit(f"create failed: {status}")
+
+          wid = resp.get("id") or resp.get("workloadId") or (resp.get("workload") or {}).get("id")
+          for _ in range(30):
+              if wid: break
+              time.sleep(10)
+              _, data = call("GET", "/workloads")
+              for w in data.get("data", []):
+                  if w.get("name") == "xrouter":
+                      wid = w.get("id"); break
+          if not wid:
+              print("Workload accepted but id not visible yet; configure env in panel or rerun.")
+              raise SystemExit(0)
+          print("workload created")
+
+          env = {
+              "NODE_ENV": ("production", False),
+              "DATA_DIR": ("/home/container/data", False),
+              "INITIAL_PASSWORD": (os.environ["XROUTER_INITIAL_PASSWORD"], True),
+              "JWT_SECRET": (secrets.token_hex(32), True),
+              "API_KEY_SECRET": (secrets.token_hex(32), True),
+              "MACHINE_ID_SALT": (secrets.token_hex(16), True),
+              "NEXT_TELEMETRY_DISABLED": ("1", False),
+          }
+          for i, (k, (v, secret)) in enumerate(env.items()):
+              s, r = call("PUT", f"/workloads/{wid}/environment",
+                          {"key": k, "value": v, "isSecret": secret},
+                          idem=f"xrouter-env-{RUN}-{i}")
+              print("env", k, s)
+
+          s, r = call("PUT", f"/workloads/{wid}/domain", {"enabled": True},
+                      idem=f"xrouter-domain-{RUN}")
+          print("domain enable status:", s)
+          s, r = call("GET", f"/workloads/{wid}/domain")
+          print("domain status:", s)
+          host = None
+          def find_host(o):
+              global host
+              if host: return
+              if isinstance(o, dict):
+                  for k, v in o.items():
+                      if k in ("hostname", "host", "domain", "url") and isinstance(v, str) and "." in v:
+                          host = v.replace("https://", "").replace("http://", "").strip("/")
+                          return
+                      find_host(v)
+              elif isinstance(o, list):
+                  for v in o: find_host(v)
+          find_host(r)
+          if host:
+              base = f"https://{host}"
+              for i, k in enumerate(["BASE_URL", "PUBLIC_BASE_URL", "NEXT_PUBLIC_BASE_URL"]):
+                  s, _ = call("PUT", f"/workloads/{wid}/environment",
+                              {"key": k, "value": base, "isSecret": False},
+                              idem=f"xrouter-base-{RUN}-{i}")
+                  print("env", k, s)
+              print("base URL configured")
+
+          s, r = call("POST", f"/workloads/{wid}/actions", {"action": "restart"},
+                      idem=f"xrouter-restart-{RUN}")
+          print("restart status:", s)
+          PY
