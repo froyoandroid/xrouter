@@ -1,0 +1,3 @@
+module.exports=[945831,a=>{"use strict";let b="https://auth.openai.com",c=`${b}/api/accounts/oauth/token`,d=`${b}/api/accounts/authorize`,e=`${b}/.well-known/jwks.json`,f="https://api.openai.com/v1",g=`${f}/responses`,h="chatgpt.tokens.use.direct",i=`openid profile email offline_access resource.invoke ${h}`;a.s(["CHATGPT_AGENT_NAME",0,"ChatGPT","CHATGPT_AUTHORIZE_URL",0,d,"CHATGPT_CLIENT_ID",0,"dynamic_agent_client","CHATGPT_FIXED_PORT",0,1456,"CHATGPT_ISSUER",0,b,"CHATGPT_JWKS_URL",0,e,"CHATGPT_RESOURCE",0,f,"CHATGPT_RESPONSES_URL",0,g,"CHATGPT_SCOPES",0,i,"CHATGPT_TOKEN_URL",0,c,"hasChatGptPlanScope",0,function(a){return Array.isArray(a)&&a.includes(h)}])}];
+
+//# sourceMappingURL=open-sse_config_chatgpt_1qgtx865rrcbq.js.map

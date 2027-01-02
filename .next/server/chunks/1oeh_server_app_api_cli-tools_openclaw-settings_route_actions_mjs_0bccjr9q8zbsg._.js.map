@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 40}, "map": {"version":3,"sources":["../../../.next-internal/server/app/api/cli-tools/openclaw-settings/route/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {DELETE as '008b5dd63c4d6f75e5cf001d1e0d2e9a8ab4631ac1'} from 'ACTIONS_MODULE0'\nexport {GET as '408739bbbb36af5c3fa50bb01808f7e65eead00599'} from 'ACTIONS_MODULE0'\nexport {POST as '40c2e6ad21f02c53dcee57aa7e5d15b07d4795e869'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 221}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

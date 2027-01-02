@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0090d2d613341299a1ad53972dca07c27ec0aa4d37": {
+      "workers": {
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js"
+    },
+    "40284f20cb2854813260441726763dd296ced2d2ee": {
+      "workers": {
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js"
+    },
+    "409b471f3d8844cd4ad5513aba30128eac9c290a88": {
+      "workers": {
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js"
+    }
+  },
+  "edge": {}
+}

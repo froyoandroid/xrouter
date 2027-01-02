@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/pxpipe/health/route.js")
+R.c("server/chunks/[root-of-the-server]__12_fcb5qqkm1c._.js")
+R.c("server/chunks/[root-of-the-server]__06fmtbby5y3bv._.js")
+R.c("server/chunks/src_lib_pxpipe_install_0em9135zfz2cj.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/_09x1eo67o9rc0._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/_next-internal_server_app_api_pxpipe_health_route_actions_mjs_18udtgv8y5qov._.js")
+R.m(865819)
+module.exports=R.m(865819).exports

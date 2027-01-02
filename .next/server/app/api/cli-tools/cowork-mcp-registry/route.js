@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cli-tools/cowork-mcp-registry/route.js")
+R.c("server/chunks/[externals]__20bh-638npdxj._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_06v94paip96vw.js")
+R.c("server/chunks/1oeh_server_app_api_cli-tools_cowork-mcp-registry_route_actions_mjs_059m01gq_ilk-._.js")
+R.c("server/chunks/[root-of-the-server]__0p266getu7qrr._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.m(792883)
+module.exports=R.m(792883).exports

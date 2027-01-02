@@ -1,0 +1,3 @@
+{
+  "/api/providers/prune-dead/route": "app/api/providers/prune-dead/route.js"
+}

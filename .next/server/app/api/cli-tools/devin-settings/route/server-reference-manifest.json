@@ -1,0 +1,15 @@
+{
+  "node": {
+    "40414b639765d115c80f42461cbc8ed864b038e6db": {
+      "workers": {
+        "app/api/cli-tools/devin-settings/route": {
+          "moduleId": 125814,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/devin-settings/route.js"
+    }
+  },
+  "edge": {}
+}

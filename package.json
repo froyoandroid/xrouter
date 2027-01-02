@@ -1,0 +1,7 @@
+{
+  "name": "xrouter-app",
+  "private": true,
+  "scripts": {
+    "start": "node --expose-gc --max-old-space-size=1024 custom-server.js"
+  }
+}

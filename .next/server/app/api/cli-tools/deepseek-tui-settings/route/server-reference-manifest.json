@@ -1,0 +1,35 @@
+{
+  "node": {
+    "00598660a45be54757287dda783b857aca27b16fc2": {
+      "workers": {
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js"
+    },
+    "406a290df8fa14028428c8649638e8d62856a7cce4": {
+      "workers": {
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js"
+    },
+    "40fd9659c7cc13d5b2b912c53f8a5d3bf560f1f8c3": {
+      "workers": {
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js"
+    }
+  },
+  "edge": {}
+}

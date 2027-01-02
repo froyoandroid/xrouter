@@ -1,0 +1,11 @@
+module.exports=[496270,a=>{"use strict";var b=a.i(503653),c=a.i(33253),d=a.i(370111);let e=new TextEncoder;function f(a){if(!a||"object"!=typeof a||Array.isArray(a))return a;let b=a;if("usage"in b){if(null===b.usage){let{usage:a,...c}=b;b=c}else if("object"==typeof b.usage&&null===b.usage.perf_metrics){let{perf_metrics:a,...c}=b.usage;b={...b,usage:c}}}if(b.response&&"object"==typeof b.response&&!Array.isArray(b.response)){let a=f(b.response);a!==b.response&&(b={...b,response:a})}return b}function g(a,c){if(null==a)return"data: null\n\n";if(a&&a.done)return"data: [DONE]\n\n";if(a&&a.event&&a.data){let b=f(a.data);return`event: ${a.event}
+data: ${JSON.stringify(b)}
+
+`}return(a=f(a),c===b.J.CLAUDE&&a&&a.type)?`event: ${a.type}
+data: ${JSON.stringify(a)}
+
+`:`data: ${JSON.stringify(a)}
+
+`}a.s(["G",0,function(a){if(a.id&&("chat"===a.id||"completion"===a.id||a.id.length<8)){let b=a.extend_fields?.requestId||a.extend_fields?.traceId||Date.now().toString(36);return a.id=`chatcmpl-${b}`,!0}return!1},"K",0,function(a,c){if(a?.usage||a?.error)return!0;if(c===b.J.OPENAI){if(a.choices?.[0]?.delta){let b=a.choices[0].delta;return b.content&&""!==b.content||b.reasoning_content&&""!==b.reasoning_content||b.thought&&""!==b.thought||b.reasoning&&""!==b.reasoning||b.tool_calls&&b.tool_calls.length>0||a.choices[0].finish_reason||b.role}return!!a.choices?.[0]?.finish_reason}if(c===b.J.CLAUDE){let b="content_block_delta"===a.type,c=a.delta?.text&&""!==a.delta.text,d=a.delta?.thinking&&""!==a.delta.thinking,e=a.delta?.partial_json&&""!==a.delta.partial_json;if(b&&!c&&!d&&!e)return!1}return!0},"P",0,function(a,c=null){if(!a)return null;if(c===b.J.OLLAMA){let b=a.trim();if(b.startsWith("{"))try{return JSON.parse(b)}catch(a){}return null}if(100!==a.charCodeAt(0))return null;let d=a.slice(5).trim();if("[DONE]"===d)return{done:!0};try{return JSON.parse(d)}catch(a){return d.length>0&&d.length<1e3&&console.log(`[WARN] Failed to parse SSE line (${d.length} chars)`),null}},"c",0,function(a,f,h){let{error:i}=(0,c.n)(a,f),j=h===b.J.CLAUDE?g({type:"error",error:i},b.J.CLAUDE):g({error:i},h)+d.s;return e.encode(j)},"s",0,g])}];
+
+//# sourceMappingURL=open-sse_utils_streamHelpers_0epqf5jzmrwe3.js.map

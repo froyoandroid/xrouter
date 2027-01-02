@@ -1,0 +1,35 @@
+{
+  "node": {
+    "004c1f4b628ef09689a55749d56bc32fd513ceabb2": {
+      "workers": {
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js"
+    },
+    "406705ee97b823f4662bec8f0723d73e4fff36033f": {
+      "workers": {
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js"
+    },
+    "409de4c4bf287477fe86d0b757be9c3e81c29534a1": {
+      "workers": {
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js"
+    }
+  },
+  "edge": {}
+}

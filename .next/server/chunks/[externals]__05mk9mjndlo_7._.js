@@ -1,0 +1,3 @@
+module.exports=[500874,(a,b,c)=>{b.exports=a.x("buffer",()=>require("buffer"))},524836,(a,b,c)=>{b.exports=a.x("https",()=>require("https"))},504446,(a,b,c)=>{b.exports=a.x("net",()=>require("net"))},145706,(a,b,c)=>{b.exports=a.x("querystring",()=>require("querystring"))},755004,(a,b,c)=>{b.exports=a.x("tls",()=>require("tls"))},406461,(a,b,c)=>{b.exports=a.x("zlib",()=>require("zlib"))}];
+
+//# sourceMappingURL=%5Bexternals%5D__05mk9mjndlo_7._.js.map

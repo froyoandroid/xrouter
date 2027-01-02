@@ -1,0 +1,35 @@
+{
+  "node": {
+    "009951fa195651387b239538834a8c5f6d5771fd6b": {
+      "workers": {
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js"
+    },
+    "40923e5dd5301bfe75f094b61371756dff94ab901f": {
+      "workers": {
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js"
+    },
+    "40e7e5d1bc49cd5d5653fc3cc5a2fd92838f9d3e19": {
+      "workers": {
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js"
+    }
+  },
+  "edge": {}
+}

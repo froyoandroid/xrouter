@@ -1,0 +1,171 @@
+{
+  "app": {
+    "[project]/src/app/(dashboard)/dashboard/api-key-usage/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/arena/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/basic-chat/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/cli-tools/[toolId]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/cli-tools/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/combos/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/connection/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/console-log/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/endpoint/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/media-providers/[kind]/[id]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/media-providers/[kind]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/media-providers/combo/[id]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/media-providers/web/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/mitm/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/model-bypass/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/model-editor/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/plugins/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/prd-builder/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/profile/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/prompt-injection/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/providers/[id]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/providers/new/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/providers/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/proxy-pools/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/pxpipe/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/quota/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/skills/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/teams/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/token-saver/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/translator/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/usage/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/(dashboard)/dashboard/vouchers/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/_not-found/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/callback/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/claim/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/dashboard/settings/pricing/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/landing/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/login/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ],
+    "[project]/src/app/share/[token]/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

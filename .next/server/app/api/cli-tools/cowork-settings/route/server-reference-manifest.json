@@ -1,0 +1,35 @@
+{
+  "node": {
+    "00aa35c4ded9c01857de88f77e1c45b8cd4c03ba1f": {
+      "workers": {
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js"
+    },
+    "40a8e4aae1d1a45e7d34032d7e9b48f57880d83f34": {
+      "workers": {
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js"
+    },
+    "40ea2f2e0c3dcbb222aeaf85b3d51a163e97a07e36": {
+      "workers": {
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js"
+    }
+  },
+  "edge": {}
+}

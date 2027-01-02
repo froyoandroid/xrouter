@@ -1,0 +1,3 @@
+{
+  "/api/headroom/proxy/[...path]/route": "app/api/headroom/proxy/[...path]/route.js"
+}

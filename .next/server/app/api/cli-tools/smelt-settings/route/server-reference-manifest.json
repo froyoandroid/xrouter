@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0013da87800f945ab54ff9ee8f47dea7db3a3b74d9": {
+      "workers": {
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js"
+    },
+    "400a9db8fe0c73e07af899ab50051859ae786eb1a9": {
+      "workers": {
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js"
+    },
+    "4040e6f1639cca19c48bda07d61e091092291c7631": {
+      "workers": {
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js"
+    }
+  },
+  "edge": {}
+}

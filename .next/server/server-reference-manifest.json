@@ -1,0 +1,828 @@
+{
+  "node": {
+    "40734bf61273d8b5f3d44f673ef26a939f35ac7cbb": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/all-statuses/route.js",
+      "exportedName": "GET"
+    },
+    "006d93a9289b0f1cc3fe0781e244c02b71f6d3fc5c": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/claude-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "402e6d54c4a0f612caf500ee12d4862da031585cdc": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/claude-settings/route.js",
+      "exportedName": "POST"
+    },
+    "4093fdf2deefe379cab33e5f59981466cb98361dec": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/claude-settings/route.js",
+      "exportedName": "GET"
+    },
+    "400aa0121479ad06466c8ba1117e3080c45ec41ffd": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "407e2c5e91577523413f768c1ea0c5cb2e1bc98e83": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js",
+      "exportedName": "GET"
+    },
+    "409d0b58abb6d1fe057e6f841491de328e228f90cf": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js",
+      "exportedName": "PATCH"
+    },
+    "40cc7f0c84113ab4fd4fa7a9d4536613a1a9ee25e9": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js",
+      "exportedName": "POST"
+    },
+    "0063eb875591d4938afba18800c6b1a53655cba064": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/droid-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "4041eaf1fc415f76480d7b58bbf950e5f666c67770": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/droid-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40a75b3ba962b14ce0ebc12ef19dd0263d9953fe0b": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/droid-settings/route.js",
+      "exportedName": "GET"
+    },
+    "008b5dd63c4d6f75e5cf001d1e0d2e9a8ab4631ac1": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "408739bbbb36af5c3fa50bb01808f7e65eead00599": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js",
+      "exportedName": "GET"
+    },
+    "40c2e6ad21f02c53dcee57aa7e5d15b07d4795e869": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js",
+      "exportedName": "POST"
+    },
+    "405ae1d349b69b81149d1edf5f205d3887f541cd12": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js",
+      "exportedName": "GET"
+    },
+    "4061e16f4b5703999604d6e9fe654663c4b58a08d7": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "40dc1dad4a8f144ee26b808638e5e32a5896a2676c": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js",
+      "exportedName": "POST"
+    },
+    "00aa35c4ded9c01857de88f77e1c45b8cd4c03ba1f": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "40a8e4aae1d1a45e7d34032d7e9b48f57880d83f34": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js",
+      "exportedName": "GET"
+    },
+    "40ea2f2e0c3dcbb222aeaf85b3d51a163e97a07e36": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cowork-settings/route": {
+          "moduleId": 637900,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cowork-settings/route.js",
+      "exportedName": "POST"
+    },
+    "00fa7478386c569b68cc5dee44459d565bba534349": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cline-settings/route": {
+          "moduleId": 30407,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cline-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "402231ce2a7d88127ab5d3ce7c00d45504bddb37b8": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cline-settings/route": {
+          "moduleId": 30407,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cline-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40f310d142dafc4fa4e772e18ee8edce9e750439bb": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/cline-settings/route": {
+          "moduleId": 30407,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cline-settings/route.js",
+      "exportedName": "GET"
+    },
+    "009951fa195651387b239538834a8c5f6d5771fd6b": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "40923e5dd5301bfe75f094b61371756dff94ab901f": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js",
+      "exportedName": "GET"
+    },
+    "40e7e5d1bc49cd5d5653fc3cc5a2fd92838f9d3e19": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/kilo-settings/route": {
+          "moduleId": 79825,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/kilo-settings/route.js",
+      "exportedName": "POST"
+    },
+    "00598660a45be54757287dda783b857aca27b16fc2": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "406a290df8fa14028428c8649638e8d62856a7cce4": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40fd9659c7cc13d5b2b912c53f8a5d3bf560f1f8c3": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/deepseek-tui-settings/route": {
+          "moduleId": 398821,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/deepseek-tui-settings/route.js",
+      "exportedName": "GET"
+    },
+    "0091c5b692b53aca5a62f66b79c9956488e79016e8": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "4015d53d6d97a77a9065d22804d1ad08cea85daf4b": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40fb6d4c8a082faa15b60e1676bc4e1747a49b2b5f": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js",
+      "exportedName": "GET"
+    },
+    "0090d2d613341299a1ad53972dca07c27ec0aa4d37": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "40284f20cb2854813260441726763dd296ced2d2ee": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js",
+      "exportedName": "GET"
+    },
+    "409b471f3d8844cd4ad5513aba30128eac9c290a88": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/grok-build-settings/route": {
+          "moduleId": 694422,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/grok-build-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40414b639765d115c80f42461cbc8ed864b038e6db": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/devin-settings/route": {
+          "moduleId": 125814,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/devin-settings/route.js",
+      "exportedName": "GET"
+    },
+    "004ee4001217ba46490dd9fe132e4735d3e26a9a9a": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/pi-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "400d0cb6886c509c9c7f9353b34b14102b48916b65": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/pi-settings/route.js",
+      "exportedName": "POST"
+    },
+    "404966be8ab09a4e52872745b0834a1c17111bfeff": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/pi-settings/route.js",
+      "exportedName": "GET"
+    },
+    "00a23078ff7bca0b9d925272039d7f2809cfe73ab2": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/omp-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "4063cbdcce492bccd84674a973027fac30964c19f5": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/omp-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40f628b41113770736bee6c7113c41426129edbe8a": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/omp-settings/route.js",
+      "exportedName": "GET"
+    },
+    "00ac08d5d9246dce714160b38bb9f2aea843e2f5e3": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/crush-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "4044f997f5b902c3998289f1d378b94e234850db07": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/crush-settings/route.js",
+      "exportedName": "GET"
+    },
+    "40b30dda45edc4b2b154660e91d07971f4f28dc6e5": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/crush-settings/route.js",
+      "exportedName": "POST"
+    },
+    "00f9d08c0e627c38e142f22d5b0a41554d49c3bd4f": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/forge-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "400e78204ccf2cf445fb9b9fdeb010e5c7815cc2d3": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/forge-settings/route.js",
+      "exportedName": "GET"
+    },
+    "4054afedfc279d87894316cf5f09489a562e3a1ee0": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/forge-settings/route.js",
+      "exportedName": "POST"
+    },
+    "0013da87800f945ab54ff9ee8f47dea7db3a3b74d9": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "400a9db8fe0c73e07af899ab50051859ae786eb1a9": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js",
+      "exportedName": "GET"
+    },
+    "4040e6f1639cca19c48bda07d61e091092291c7631": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/smelt-settings/route": {
+          "moduleId": 925642,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/smelt-settings/route.js",
+      "exportedName": "POST"
+    },
+    "004c1f4b628ef09689a55749d56bc32fd513ceabb2": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "406705ee97b823f4662bec8f0723d73e4fff36033f": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js",
+      "exportedName": "GET"
+    },
+    "409de4c4bf287477fe86d0b757be9c3e81c29534a1": {
+      "workers": {
+        "app/api/cli-tools/all-statuses/route": {
+          "moduleId": 867144,
+          "async": false
+        },
+        "app/api/cli-tools/codewhale-settings/route": {
+          "moduleId": 964572,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/codewhale-settings/route.js",
+      "exportedName": "POST"
+    },
+    "401538ee68e7f7eed65b65a162bfcc9a4f38e32c8c": {
+      "workers": {
+        "app/api/cli-tools/antigravity-mitm/alias/route": {
+          "moduleId": 807880,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/antigravity-mitm/alias/route.js",
+      "exportedName": "GET"
+    },
+    "40ee62b330157a573c1d3d7588d5f73cce1ca34de7": {
+      "workers": {
+        "app/api/cli-tools/antigravity-mitm/alias/route": {
+          "moduleId": 807880,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/antigravity-mitm/alias/route.js",
+      "exportedName": "PUT"
+    },
+    "0027d511f8cbb0e5ffdbaa18afcb5dc3362eb3f906": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js",
+      "exportedName": "DELETE"
+    },
+    "00919639fa806a740bd32a080e3a8e2cbe8fcf8944": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js",
+      "exportedName": "GET"
+    },
+    "406d60e4677dff92d44f42d2ad726a326b28550917": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js",
+      "exportedName": "POST"
+    },
+    "40741cee81d723e71eb05ab8610d2b70cb5964f190": {
+      "workers": {
+        "app/api/cli-tools/cowork-mcp-registry/route": {
+          "moduleId": 831117,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cowork-mcp-registry/route.js",
+      "exportedName": "GET"
+    },
+    "40e432004772079f66f1eab867f54128a79e704ad5": {
+      "workers": {
+        "app/api/cli-tools/cowork-mcp-tools/route": {
+          "moduleId": 220345,
+          "async": false
+        }
+      },
+      "filename": "src/app/api/cli-tools/cowork-mcp-tools/route.js",
+      "exportedName": "POST"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "cORvbECf9O2lVWdWPnNRjuRZBHc6H2JMMcIeGcJGUHk="
+}

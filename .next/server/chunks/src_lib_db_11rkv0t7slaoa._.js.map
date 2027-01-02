@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 40}, "map": {"version":3,"sources":["../../../src/lib/db/helpers/jsonCol.js"],"sourcesContent":["export function parseJson(str, fallback = null) {\n  if (str == null) return fallback;\n  if (typeof str !== \"string\") return str;\n  try { return JSON.parse(str); } catch { return fallback; }\n}\n\nexport function stringifyJson(value) {\n  return JSON.stringify(value ?? null);\n}\n"],"names":["parseJson","str","fallback","JSON","parse","stringifyJson","value","stringify"],"mappings":"WAAO,SAASA,AAAUC,CAAG,CAAEC,EAAW,IAAI,EAC5C,GAAW,MAAPD,EAAa,OAAOC,EACxB,GAAmB,UAAf,OAAOD,EAAkB,OAAOA,EACpC,GAAI,CAAE,OAAOE,KAAKC,KAAK,CAACH,EAAM,CAAE,KAAM,CAAE,OAAOC,CAAU,CAC3D,QAEO,SAASG,AAAcC,CAAK,EACjC,OAAOH,KAAKI,SAAS,CAACD,GAAS,KACjC"}},
+    {"offset": {"line": 0, "column": 215}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 223}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 450}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 458}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 685}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 693}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 933}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 941}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1168}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1176}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1628}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

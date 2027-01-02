@@ -1,0 +1,35 @@
+{
+  "node": {
+    "006d93a9289b0f1cc3fe0781e244c02b71f6d3fc5c": {
+      "workers": {
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/claude-settings/route.js"
+    },
+    "402e6d54c4a0f612caf500ee12d4862da031585cdc": {
+      "workers": {
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/claude-settings/route.js"
+    },
+    "4093fdf2deefe379cab33e5f59981466cb98361dec": {
+      "workers": {
+        "app/api/cli-tools/claude-settings/route": {
+          "moduleId": 805957,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/claude-settings/route.js"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+module.exports=[565230,a=>{"use strict";var b=a.i(363232);let c={call_source:"vibe_code"};class d extends b.f{constructor(){super("mistral")}transformRequest(a,b,d,e){let f=super.transformRequest(a,b,d,e);if(!f||"object"!=typeof f||Array.isArray(f))return f;let g={...f.metadata&&"object"==typeof f.metadata&&!Array.isArray(f.metadata)?f.metadata:{}};for(let[a,b]of Object.entries(c))(void 0===g[a]||null===g[a]||""===g[a])&&(g[a]=b);return{...f,metadata:g}}}a.s(["MistralExecutor",0,d])}];
+
+//# sourceMappingURL=open-sse_executors_mistral_1iib2qps27hq5.js.map

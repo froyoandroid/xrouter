@@ -1,0 +1,35 @@
+{
+  "node": {
+    "008b5dd63c4d6f75e5cf001d1e0d2e9a8ab4631ac1": {
+      "workers": {
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js"
+    },
+    "408739bbbb36af5c3fa50bb01808f7e65eead00599": {
+      "workers": {
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js"
+    },
+    "40c2e6ad21f02c53dcee57aa7e5d15b07d4795e869": {
+      "workers": {
+        "app/api/cli-tools/openclaw-settings/route": {
+          "moduleId": 378208,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/openclaw-settings/route.js"
+    }
+  },
+  "edge": {}
+}

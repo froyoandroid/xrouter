@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cli-tools/openclaw-settings/route.js")
+R.c("server/chunks/[externals]__1fe1ixdp90laf._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_0m9o9la0nsyi9.js")
+R.c("server/chunks/1oeh_server_app_api_cli-tools_openclaw-settings_route_actions_mjs_0bccjr9q8zbsg._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/[root-of-the-server]__0g0_cebbidozx._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/src_app_api_cli-tools_openclaw-settings_route_1y8qpmj7wsbau.js")
+R.c("server/chunks/src_app_api_cli-tools__cliDetect_018ek7qy1_odw.js")
+R.m(260133)
+module.exports=R.m(260133).exports

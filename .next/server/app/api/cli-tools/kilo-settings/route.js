@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cli-tools/kilo-settings/route.js")
+R.c("server/chunks/[externals]__1fe1ixdp90laf._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_0h4yvwlyv8xpc.js")
+R.c("server/chunks/1oeh_server_app_api_cli-tools_kilo-settings_route_actions_mjs_0219ror6m545_._.js")
+R.c("server/chunks/src_app_api_cli-tools__cliDetect_018ek7qy1_odw.js")
+R.c("server/chunks/[root-of-the-server]__0g0_cebbidozx._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/src_app_api_cli-tools_kilo-settings_route_1ziujetwk2w1b.js")
+R.m(744274)
+module.exports=R.m(744274).exports

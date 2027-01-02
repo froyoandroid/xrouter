@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0027d511f8cbb0e5ffdbaa18afcb5dc3362eb3f906": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js"
+    },
+    "00919639fa806a740bd32a080e3a8e2cbe8fcf8944": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js"
+    },
+    "406d60e4677dff92d44f42d2ad726a326b28550917": {
+      "workers": {
+        "app/api/cli-tools/copilot-settings/route": {
+          "moduleId": 654942,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/copilot-settings/route.js"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,35 @@
+{
+  "node": {
+    "00a23078ff7bca0b9d925272039d7f2809cfe73ab2": {
+      "workers": {
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/omp-settings/route.js"
+    },
+    "4063cbdcce492bccd84674a973027fac30964c19f5": {
+      "workers": {
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/omp-settings/route.js"
+    },
+    "40f628b41113770736bee6c7113c41426129edbe8a": {
+      "workers": {
+        "app/api/cli-tools/omp-settings/route": {
+          "moduleId": 143318,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/omp-settings/route.js"
+    }
+  },
+  "edge": {}
+}

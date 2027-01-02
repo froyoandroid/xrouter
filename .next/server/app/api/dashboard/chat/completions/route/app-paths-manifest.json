@@ -1,0 +1,3 @@
+{
+  "/api/dashboard/chat/completions/route": "app/api/dashboard/chat/completions/route.js"
+}

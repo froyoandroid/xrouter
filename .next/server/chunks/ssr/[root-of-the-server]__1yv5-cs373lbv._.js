@@ -1,0 +1,3 @@
+module.exports=[945251,a=>{"use strict";var b=a.i(77894);let c=b.L["xiaomi-tokenplan"]?.regions||{},d=b.L["xiaomi-tokenplan"]?.defaultRegion;a.s(["L",0,function(a){return c[a?.providerSpecificData?.region]||c[d]},"R",0,function(a){return(a?.providerSpecificData?.baseUrl?.trim()||"http://localhost:11434").replace(/\/$/,"")}])},362562,(a,b,c)=>{b.exports=a.x("module",()=>require("module"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1yv5-cs373lbv._.js.map

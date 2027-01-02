@@ -1,0 +1,3 @@
+{
+  "/api/providers/[id]/overrides/route": "app/api/providers/[id]/overrides/route.js"
+}

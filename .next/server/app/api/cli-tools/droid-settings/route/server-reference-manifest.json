@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0063eb875591d4938afba18800c6b1a53655cba064": {
+      "workers": {
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/droid-settings/route.js"
+    },
+    "4041eaf1fc415f76480d7b58bbf950e5f666c67770": {
+      "workers": {
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/droid-settings/route.js"
+    },
+    "40a75b3ba962b14ce0ebc12ef19dd0263d9953fe0b": {
+      "workers": {
+        "app/api/cli-tools/droid-settings/route": {
+          "moduleId": 389998,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/droid-settings/route.js"
+    }
+  },
+  "edge": {}
+}

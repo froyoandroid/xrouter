@@ -1,0 +1,3 @@
+{
+  "/api/proxy-pools/netlify-deploy/route": "app/api/proxy-pools/netlify-deploy/route.js"
+}

@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cli-tools/droid-settings/route.js")
+R.c("server/chunks/[externals]__1fe1ixdp90laf._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_0ji3t_7i9lvbc.js")
+R.c("server/chunks/1oeh_server_app_api_cli-tools_droid-settings_route_actions_mjs_0_979a7j2ufef._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/[root-of-the-server]__0g0_cebbidozx._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/src_app_api_cli-tools_droid-settings_route_15tgatxu0x4x3.js")
+R.c("server/chunks/src_app_api_cli-tools__cliDetect_018ek7qy1_odw.js")
+R.m(122667)
+module.exports=R.m(122667).exports

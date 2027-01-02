@@ -1,0 +1,3 @@
+{
+  "/api/proxy-pools/import-jobs/route": "app/api/proxy-pools/import-jobs/route.js"
+}

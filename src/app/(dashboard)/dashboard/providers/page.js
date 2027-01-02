@@ -1,0 +1,1119 @@
+"use client";
+
+import { cn } from "@/shared/utils/cn";
+import { useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import {
+  Card,
+  CardSkeleton,
+  Badge,
+  Button,
+  Toggle,
+  ProgressCard,
+} from "@/shared/components";
+import ProviderIcon from "@/shared/components/ProviderIcon";
+import { getProviderIconSrc } from "@/shared/utils/providerIcon";
+import { getCustomLogo } from "@/shared/utils/providerLogo";
+import { OAUTH_PROVIDERS, APIKEY_PROVIDERS } from "@/shared/constants/config";
+import {
+  FREE_PROVIDERS,
+  FREE_TIER_PROVIDERS,
+  WEB_COOKIE_PROVIDERS,
+  OPENAI_COMPATIBLE_PREFIX,
+  ANTHROPIC_COMPATIBLE_PREFIX,
+} from "@/shared/constants/providers";
+import Link from "next/link";
+import { getErrorCode, getRelativeTime } from "@/shared/utils";
+import { useNotificationStore } from "@/store/notificationStore";
+import { useHeaderSearchStore } from "@/store/headerSearchStore";
+import ModelAvailabilityBadge from "./components/ModelAvailabilityBadge";
+import AddCompatibleModal from "./components/AddCompatibleModal";
+import { STATUS_FILTER_OPTIONS, matchesStatusFilter, sortProviderCards } from "./utils";
+import { isProviderDisabled, toggleDisabledProvider } from "@/shared/utils/providerAvailability";
+
+function getStatusDisplay(connected, error, errorCode) {
+  const parts = [];
+  if (connected > 0) {
+    parts.push(
+      <Badge key="connected" variant="success" size="md" dot className="border-0 font-semibold">
+        {connected} Active
+      </Badge>,
+    );
+  }
+  if (error > 0) {
+    const errText = errorCode
+      ? `${error} Error (${errorCode})`
+      : `${error} Error`;
+    parts.push(
+      <Badge key="error" variant="error" size="md" dot className="border-0 font-semibold">
+        {errText}
+      </Badge>,
+    );
+  }
+  if (parts.length === 0) {
+    return (
+      <span className="text-[12px] text-text-muted group-hover:text-primary transition-colors flex items-center gap-1 font-semibold">
+        <span className="material-symbols-outlined text-[14px]">add_circle</span>
+        Setup
+      </span>
+    );
+  }
+  return parts;
+}
+
+function getConnectionErrorTag(connection) {
+  if (!connection) return null;
+
+  const explicitType = connection.lastErrorType;
+  if (explicitType === "runtime_error") return "RUNTIME";
+  if (
+    explicitType === "upstream_auth_error" ||
+    explicitType === "auth_missing" ||
+    explicitType === "token_refresh_failed" ||
+    explicitType === "token_expired"
+  )
+    return "AUTH";
+  if (explicitType === "upstream_rate_limited") return "429";
+  if (explicitType === "upstream_unavailable") return "5XX";
+  if (explicitType === "network_error") return "NET";
+
+  const numericCode = Number(connection.errorCode);
+  if (Number.isFinite(numericCode) && numericCode >= 400)
+    return String(numericCode);
+
+  const fromMessage = getErrorCode(connection.lastError);
+  if (fromMessage === "401" || fromMessage === "403") return "AUTH";
+  if (fromMessage && fromMessage !== "ERR") return fromMessage;
+
+  const msg = (connection.lastError || "").toLowerCase();
+  if (
+    msg.includes("runtime") ||
+    msg.includes("not runnable") ||
+    msg.includes("not installed")
+  )
+    return "RUNTIME";
+  if (
+    msg.includes("invalid api key") ||
+    msg.includes("token invalid") ||
+    msg.includes("revoked") ||
+    msg.includes("unauthorized")
+  )
+    return "AUTH";
+
+  return "ERR";
+}
+
+const APIKEY_INITIAL_VISIBLE = 20;
+
+export default function ProvidersPage() {
+  const [summaryRows, setSummaryRows] = useState([]);
+  const [disabledProviders, setDisabledProviders] = useState([]);
+  const [providerNodes, setProviderNodes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showAllApikey, setShowAllApikey] = useState(false);
+  const [showAddOpenAIModal, setShowAddOpenAIModal] = useState(false);
+  const [showAddCompatibleModal, setShowAddCompatibleModal] = useState(false);
+  const [showAddAnthropicCompatibleModal, setShowAddAnthropicCompatibleModal] =
+    useState(false);
+  const [showAddMoonshotCompatibleModal, setShowAddMoonshotCompatibleModal] =
+    useState(false);
+  const [testingMode, setTestingMode] = useState(null);
+  const [testResults, setTestResults] = useState(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const notify = useNotificationStore();
+  const [localSearch, setLocalSearch] = useState("");
+  const [categoryTab, setCategoryTab] = useState("all");
+  const searchQuery = useHeaderSearchStore((s) => s.query);
+  const registerSearch = useHeaderSearchStore((s) => s.register);
+  const unregisterSearch = useHeaderSearchStore((s) => s.unregister);
+
+  useEffect(() => {
+    registerSearch("Search providers...");
+    return () => unregisterSearch();
+  }, [registerSearch, unregisterSearch]);
+
+  const matchSearch = (name, id) => {
+    const q = (localSearch || searchQuery || "").trim().toLowerCase();
+    if (!q) return true;
+    if (!name && !id) return false;
+    return (name && name.toLowerCase().includes(q)) || (id && id.toLowerCase().includes(q));
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [summaryRes, nodesRes] = await Promise.all([
+          fetch("/api/providers?summary=1"),
+          fetch("/api/provider-nodes"),
+        ]);
+        const summaryData = await summaryRes.json();
+        const nodesData = await nodesRes.json();
+        if (summaryRes.ok) {
+          setSummaryRows(summaryData.summary || []);
+          setDisabledProviders(summaryData.disabledProviders || []);
+        }
+        if (nodesRes.ok) setProviderNodes(nodesData.nodes || []);
+      } catch (error) {
+        console.log("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const getProviderStats = (providerId, authType, isNoAuth = false) => {
+    const authTypes = Array.isArray(authType) ? authType : [authType];
+    const rows = summaryRows.filter(
+      (r) => r.provider === providerId && authTypes.includes(r.authType),
+    );
+
+    let connected = 0;
+    let hasActiveConnection = false;
+    let error = 0;
+    let total = 0;
+    let disabledTotal = 0;
+    let latestErrRow = null;
+
+    for (const r of rows) {
+      connected += r.connected || 0;
+      if ((r.activeConnected || 0) > 0) hasActiveConnection = true;
+      error += r.errorCount || 0;
+      total += r.total || 0;
+      disabledTotal += r.disabledCount || 0;
+      if (r.latestError) {
+        if (!latestErrRow || new Date(r.latestError.lastErrorAt || 0) > new Date(latestErrRow.lastErrorAt || 0)) {
+          latestErrRow = r.latestError;
+        }
+      }
+    }
+
+    const allDisabled = isNoAuth
+      ? isProviderDisabled(providerId, { disabledProviders })
+      : total > 0 && disabledTotal === total;
+    const errorCode = latestErrRow ? getConnectionErrorTag(latestErrRow) : null;
+    const errorTime = latestErrRow?.lastErrorAt
+      ? getRelativeTime(latestErrRow.lastErrorAt)
+      : null;
+
+    return { connected, hasActiveConnection, error, total, errorCode, errorTime, allDisabled };
+  };
+
+  const matchStatus = (stats, isNoAuth) =>
+    matchesStatusFilter(statusFilter, stats, isNoAuth);
+
+  // Toggle all connections for a provider on/off in 1 atomic bulk PATCH request,
+  // or update settings.disabledProviders for credential-free noAuth providers.
+  const handleToggleProvider = async (providerId, authType, newActive, isNoAuth = false) => {
+    if (isNoAuth) {
+      const nextDisabled = toggleDisabledProvider(disabledProviders, providerId, newActive);
+      setDisabledProviders(nextDisabled);
+      await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ disabledProviders: nextDisabled }),
+      }).catch((err) => console.log("Error toggling noAuth provider:", err));
+      return;
+    }
+    const authTypes = Array.isArray(authType) ? authType : [authType];
+    setSummaryRows((prev) =>
+      prev.map((r) =>
+        r.provider === providerId && authTypes.includes(r.authType)
+          ? {
+              ...r,
+              disabledCount: newActive ? 0 : r.total,
+              activeConnected: newActive ? r.connected : 0,
+              allDisabled: !newActive && r.total > 0,
+            }
+          : r,
+      ),
+    );
+    await fetch("/api/providers/bulk", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        provider: providerId,
+        authTypes,
+        action: "setActive",
+        isActive: newActive,
+      }),
+    }).catch((err) => console.log("Error toggling provider:", err));
+  };
+
+  const handleBatchTest = async (mode, providerId = null) => {
+    if (testingMode) return;
+    setTestingMode(mode === "provider" ? providerId : mode);
+    setTestResults(null);
+    try {
+      const res = await fetch("/api/providers/test-batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, providerId }),
+      });
+      const data = await res.json();
+      setTestResults(data);
+      if (data.summary) {
+        const { passed, failed, total } = data.summary;
+        if (failed === 0) notify.success(`All ${total} tests passed`);
+        else notify.warning(`${passed}/${total} passed, ${failed} failed`);
+      }
+    } catch (error) {
+      setTestResults({ error: "Test request failed" });
+      notify.error("Provider test failed");
+    } finally {
+      setTestingMode(null);
+    }
+  };
+
+  const compatibleProviders = providerNodes
+    .filter((node) => node.type === "openai-compatible")
+    .map((node) => ({
+      id: node.id,
+      name: node.name || "OpenAI Compatible",
+      brand: node.brand,
+      color: (node.brand === "moonshot" || /moonshot|kimi/i.test(node.name || "")) ? "#6366F1" : "#10A37F",
+      textIcon: "OC",
+      apiType: node.apiType,
+      logo: node.logo,
+    }));
+
+  const anthropicCompatibleProviders = providerNodes
+    .filter((node) => node.type === "anthropic-compatible")
+    .map((node) => ({
+      id: node.id,
+      name: node.name || "Anthropic Compatible",
+      color: "#D97757",
+      textIcon: "AC",
+      logo: node.logo,
+    }));
+
+  // Dual-auth providers (oauth + apikey) store API keys as authType "apikey"
+  // (and sometimes "api_key"). Card stats must count both so totals match detail.
+  // kiro has no authModes in registry but accepts both (headless uses "api_key").
+  const dualAuthTypes = (info, key) => {
+    if (key === "kiro") return ["oauth", "apikey", "api_key"];
+    const modes = info?.authModes;
+    // Free-tier and API-key providers default to supporting apikey even when the
+    // registry entry omits authModes (e.g. cloudflare-ai, byteplus, ollama,
+    // vertex) — otherwise their apikey connections are invisible on the grid card.
+    if (!Array.isArray(modes)) {
+      return key in FREE_TIER_PROVIDERS || key in APIKEY_PROVIDERS
+        ? ["oauth", "apikey", "api_key"]
+        : "oauth";
+    }
+    if (!modes.includes("apikey")) return "oauth";
+    return ["oauth", "apikey", "api_key"];
+  };
+
+  const getCards = (entries, getAuthTypes, cardType, llmOnly = false) =>
+    entries
+      .filter(([, info]) => !info.hidden && matchSearch(info.name) &&
+        (!llmOnly || (info.serviceKinds ?? ["llm"]).includes("llm")))
+      .map(([key, info]) => {
+        const authTypes = getAuthTypes(info, key);
+        return { key, info, authTypes, cardType, stats: getProviderStats(key, authTypes, Boolean(info.noAuth)) };
+      })
+      .filter(({ info, stats }) => matchStatus(stats, info.noAuth));
+
+  const customCards = sortProviderCards(getCards(
+    [...compatibleProviders, ...anthropicCompatibleProviders].map((info) => [info.id, info]),
+    () => "apikey", "compatible",
+  ));
+  const oauthEntries = sortProviderCards(getCards(Object.entries(OAUTH_PROVIDERS), dualAuthTypes, "oauth"));
+  const freeEntries = sortProviderCards(getCards(Object.entries(FREE_PROVIDERS), dualAuthTypes, "free"));
+  const freeTierEntries = sortProviderCards(getCards(Object.entries(FREE_TIER_PROVIDERS), dualAuthTypes, "freeTier", true));
+  const webCookieEntries = sortProviderCards(getCards(Object.entries(WEB_COOKIE_PROVIDERS), () => ["cookie", "apikey"], "cookie"));
+  const apikeyEntries = sortProviderCards(getCards(Object.entries(APIKEY_PROVIDERS), dualAuthTypes, "apikey", true));
+  const isApikeySearching = !!searchQuery.trim() || statusFilter !== "all";
+  const visibleApikeyEntries =
+    isApikeySearching || showAllApikey
+      ? apikeyEntries
+      : apikeyEntries.slice(0, APIKEY_INITIAL_VISIBLE);
+  const hiddenApikeyCount = apikeyEntries.length - APIKEY_INITIAL_VISIBLE;
+
+  if (loading) {
+    return (
+      <div className="flex flex-col gap-8 pt-4">
+        <CardSkeleton />
+        <CardSkeleton />
+      </div>
+    );
+  }
+
+  const hasAnyResult =
+    oauthEntries.length > 0 ||
+    freeEntries.length > 0 ||
+    freeTierEntries.length > 0 ||
+    webCookieEntries.length > 0 ||
+    apikeyEntries.length > 0 ||
+    customCards.length > 0;
+
+  const customCount = compatibleProviders.length + anthropicCompatibleProviders.length;
+  const oauthCount = oauthEntries.length;
+  const freeCount = freeEntries.length + freeTierEntries.length + webCookieEntries.length;
+  const apikeyCount = apikeyEntries.length;
+  const totalCount = customCount + oauthCount + freeCount + apikeyCount;
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      {/* Top Filter and Actions Toolbar */}
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-[var(--shadow-elev)]">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          {/* Search bar */}
+          <div className="relative flex-1 max-w-md">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[17px]">
+              search
+            </span>
+            <input
+              type="text"
+              placeholder="Search providers by name, protocol, or ID..."
+              value={localSearch}
+              onChange={(e) => setLocalSearch(e.target.value)}
+              className="w-full pl-9 pr-8 py-1.5 bg-surface-2 border border-border rounded-lg text-xs text-text-main placeholder:text-text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40"
+            />
+            {localSearch && (
+              <button
+                type="button"
+                onClick={() => setLocalSearch("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-main p-1"
+                aria-label="Clear search"
+              >
+                <span className="material-symbols-outlined text-[15px] block">close</span>
+              </button>
+            )}
+          </div>
+
+          {/* Status selector & Actions */}
+          <div className="flex items-center gap-2 shrink-0">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="h-8 rounded-lg border border-border bg-surface-2 px-2.5 text-xs text-text-main outline-none transition-colors hover:border-primary/50 cursor-pointer"
+              aria-label="Filter providers by connection status"
+            >
+              {STATUS_FILTER_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+
+            <div className="relative inline-block text-left">
+              <Button
+                size="sm"
+                icon="add"
+                onClick={() => setShowAddCompatibleModal((v) => !v)}
+                className="whitespace-nowrap"
+              >
+                Add Custom
+                <span className="material-symbols-outlined text-[14px] ml-1">arrow_drop_down</span>
+              </Button>
+
+              {showAddCompatibleModal && (
+                <div className="absolute right-0 top-full mt-1.5 w-48 rounded-lg border border-border bg-surface p-1 shadow-[var(--shadow-elev)] z-50 slide-in-top">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAddCompatibleModal(false);
+                      setShowAddOpenAIModal(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-xs text-text-muted hover:bg-surface-2 hover:text-text-main transition-colors text-left cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px] text-info">smart_toy</span>
+                    <span>OpenAI Compatible</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAddCompatibleModal(false);
+                      setShowAddAnthropicCompatibleModal(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-xs text-text-muted hover:bg-surface-2 hover:text-text-main transition-colors text-left cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px] text-warning">psychology</span>
+                    <span>Anthropic Compatible</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowAddCompatibleModal(false);
+                      setShowAddMoonshotCompatibleModal(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded px-2.5 py-1.5 text-xs text-text-muted hover:bg-surface-2 hover:text-text-main transition-colors text-left cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px] text-primary">dark_mode</span>
+                    <span>Moonshot Compatible</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Category Segmented Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pt-1 border-t border-border-subtle custom-scrollbar text-xs">
+          <button
+            type="button"
+            onClick={() => setCategoryTab("all")}
+            className={cn(
+              "px-3 py-1 rounded-sm font-medium whitespace-nowrap border transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer",
+              categoryTab === "all"
+                ? "bg-primary text-white border-primary font-semibold shadow-xs"
+                : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:bg-surface-3"
+            )}
+          >
+            <span className="material-symbols-outlined text-[14px]">dns</span>
+            <span>All Providers</span>
+            <span className="text-[10px] font-mono opacity-80">({totalCount})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCategoryTab("custom")}
+            className={cn(
+              "px-3 py-1 rounded-sm font-medium whitespace-nowrap border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer",
+              categoryTab === "custom"
+                ? "bg-primary text-white border-primary font-semibold shadow-xs"
+                : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:bg-surface-3"
+            )}
+          >
+            <span className="material-symbols-outlined text-[14px]">terminal</span>
+            <span>Custom</span>
+            <span className="text-[10px] font-mono opacity-80">({customCount})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCategoryTab("oauth")}
+            className={cn(
+              "px-3 py-1 rounded-sm font-medium whitespace-nowrap border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer",
+              categoryTab === "oauth"
+                ? "bg-primary text-white border-primary font-semibold shadow-xs"
+                : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:bg-surface-3"
+            )}
+          >
+            <span className="material-symbols-outlined text-[14px]">verified_user</span>
+            <span>OAuth</span>
+            <span className="text-[10px] font-mono opacity-80">({oauthCount})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCategoryTab("apikey")}
+            className={cn(
+              "px-3 py-1 rounded-sm font-medium whitespace-nowrap border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer",
+              categoryTab === "apikey"
+                ? "bg-primary text-white border-primary font-semibold shadow-xs"
+                : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:bg-surface-3"
+            )}
+          >
+            <span className="material-symbols-outlined text-[14px]">key</span>
+            <span>API Keys</span>
+            <span className="text-[10px] font-mono opacity-80">({apikeyCount})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCategoryTab("free")}
+            className={cn(
+              "px-3 py-1 rounded-sm font-medium whitespace-nowrap border transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer",
+              categoryTab === "free"
+                ? "bg-primary text-white border-primary font-semibold shadow-xs"
+                : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:bg-surface-3"
+            )}
+          >
+            <span className="material-symbols-outlined text-[14px]">public</span>
+            <span>Free / No Auth</span>
+            <span className="text-[10px] font-mono opacity-80">({freeCount})</span>
+          </button>
+        </div>
+      </div>
+
+      {!hasAnyResult && (
+        <div className="text-center py-12 border border-dashed border-border rounded-xl bg-surface">
+          <span className="material-symbols-outlined text-[36px] text-text-muted mb-2 block opacity-40">
+            search_off
+          </span>
+          <p className="text-text-main text-sm font-medium">No providers match your search or filters</p>
+          <p className="text-text-muted text-xs mt-1">Try clearing filters or adding a new endpoint</p>
+        </div>
+      )}
+
+      {/* Custom Providers (OpenAI/Anthropic/MoonshotAI Compatible) */}
+      {(categoryTab === "all" || categoryTab === "custom") && (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-2">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-[18px]">terminal</span>
+              <h2 className="text-base font-semibold text-text-main">
+                Custom Endpoints
+              </h2>
+              <span className="text-xs font-mono text-text-muted">({customCount})</span>
+            </div>
+          </div>
+
+          {customCards.length === 0 ? (
+            <div className="flex items-center justify-center gap-2 py-6 border border-dashed border-border rounded-xl text-text-muted text-xs bg-surface-2">
+              <span className="material-symbols-outlined text-[16px]">extension</span>
+              <span>No custom providers configured yet. Use buttons above to connect any OpenAI or Anthropic compatible API.</span>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {customCards.map(({ key, info, stats, authTypes, cardType }) => (
+                <ApiKeyProviderCard
+                  key={key}
+                  providerId={key}
+                  provider={info}
+                  stats={stats}
+                  authType={cardType}
+                  onToggle={(active) => handleToggleProvider(key, authTypes, active)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* OAuth Providers */}
+      {oauthEntries.length > 0 && (categoryTab === "all" || categoryTab === "oauth") && (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-2">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+              <h2 className="text-base font-semibold text-text-main">
+                OAuth Providers
+              </h2>
+              <span className="text-xs font-mono text-text-muted">({oauthCount})</span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <ModelAvailabilityBadge />
+              <button
+                type="button"
+                onClick={() => handleBatchTest("oauth")}
+                disabled={!!testingMode}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                  testingMode === "oauth"
+                    ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
+                    : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:border-primary/50"
+                )}
+                title="Test all OAuth connections"
+              >
+                <span className={cn("material-symbols-outlined text-[14px]", testingMode === "oauth" && "animate-spin")}>
+                  play_arrow
+                </span>
+                Test All
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {oauthEntries.map(({ key, info, stats, authTypes }) => (
+              <ProviderCard
+                key={key}
+                providerId={key}
+                provider={info}
+                stats={stats}
+                authType="oauth"
+                onToggle={(active) => handleToggleProvider(key, authTypes, active, Boolean(info.noAuth))}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Free Tier Providers */}
+      {(freeEntries.length > 0 || freeTierEntries.length > 0) && (categoryTab === "all" || categoryTab === "free") && (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-2">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-[18px]">public</span>
+              <h2 className="text-base font-semibold text-text-main">
+                Free Tier & Public Providers
+              </h2>
+              <span className="text-xs font-mono text-text-muted">({freeCount})</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleBatchTest("free")}
+              disabled={!!testingMode}
+              className={cn(
+                "flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                testingMode === "free"
+                  ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
+                  : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:border-primary/50"
+              )}
+              title="Test all Free connections"
+            >
+              <span className={cn("material-symbols-outlined text-[14px]", testingMode === "free" && "animate-spin")}>
+                play_arrow
+              </span>
+              Test All
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {freeEntries.map(({ key, info, stats, authTypes }) => (
+              <ProviderCard
+                key={key}
+                providerId={key}
+                provider={info}
+                stats={stats}
+                authType="free"
+                onToggle={(active) => handleToggleProvider(key, authTypes, active, Boolean(info.noAuth))}
+              />
+            ))}
+            {freeTierEntries.map(({ key, info, stats, authTypes }) => (
+              <ApiKeyProviderCard
+                key={key}
+                providerId={key}
+                provider={info}
+                stats={stats}
+                authType={Array.isArray(authTypes) ? (authTypes[0] ?? "apikey") : authTypes}
+                onToggle={(active) => handleToggleProvider(key, authTypes, active, Boolean(info.noAuth))}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Web Cookie Providers */}
+      {webCookieEntries.length > 0 && (categoryTab === "all" || categoryTab === "free") && (
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-2 border-b border-border pb-2">
+            <span className="material-symbols-outlined text-primary text-[18px]">cookie</span>
+            <h2 className="text-base font-semibold text-text-main">
+              Web Session Providers
+            </h2>
+            <span className="text-xs font-mono text-text-muted">({webCookieEntries.length})</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {webCookieEntries.map(({ key, info, stats, authTypes }) => (
+              <ApiKeyProviderCard
+                key={key}
+                providerId={key}
+                provider={info}
+                stats={stats}
+                authType="cookie"
+                onToggle={(active) => handleToggleProvider(key, authTypes, active, Boolean(info.noAuth))}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* API Key Providers */}
+      {apikeyEntries.length > 0 && (categoryTab === "all" || categoryTab === "apikey") && (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-2">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-[18px]">key</span>
+              <h2 className="text-base font-semibold text-text-main">
+                API Key Providers
+              </h2>
+              <span className="text-xs font-mono text-text-muted">({apikeyCount})</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleBatchTest("apikey")}
+              disabled={!!testingMode}
+              className={cn(
+                "flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                testingMode === "apikey"
+                  ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
+                  : "bg-surface-2 border-border text-text-muted hover:text-text-main hover:border-primary/50"
+              )}
+              title="Test all API Key connections"
+            >
+              <span className={cn("material-symbols-outlined text-[14px]", testingMode === "apikey" && "animate-spin")}>
+                play_arrow
+              </span>
+              Test All
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleApikeyEntries.map(({ key, info, stats, authTypes }) => (
+              <ApiKeyProviderCard
+                key={key}
+                providerId={key}
+                provider={info}
+                stats={stats}
+                authType="apikey"
+                onToggle={(active) => handleToggleProvider(key, authTypes, active, Boolean(info.noAuth))}
+              />
+            ))}
+          </div>
+
+          {!isApikeySearching && hiddenApikeyCount > 0 && (
+            <div className="flex justify-center pt-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setShowAllApikey(!showAllApikey)}
+              >
+                {showAllApikey ? "Show fewer providers" : `Show all ${apikeyEntries.length} providers`}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Modals */}
+      <AddCompatibleModal
+        variant="openai"
+        isOpen={showAddOpenAIModal}
+        onClose={() => setShowAddOpenAIModal(false)}
+        onCreated={(node) => {
+          setProviderNodes((prev) => [...prev, node]);
+          setShowAddOpenAIModal(false);
+        }}
+      />
+      <AddCompatibleModal
+        variant="anthropic"
+        isOpen={showAddAnthropicCompatibleModal}
+        onClose={() => setShowAddAnthropicCompatibleModal(false)}
+        onCreated={(node) => {
+          setProviderNodes((prev) => [...prev, node]);
+          setShowAddAnthropicCompatibleModal(false);
+        }}
+      />
+      <AddCompatibleModal
+        variant="moonshot"
+        isOpen={showAddMoonshotCompatibleModal}
+        onClose={() => setShowAddMoonshotCompatibleModal(false)}
+        onCreated={(node) => {
+          setProviderNodes((prev) => [...prev, node]);
+          setShowAddMoonshotCompatibleModal(false);
+        }}
+      />
+
+      {/* Test Results Progress & Modal */}
+      {testingMode && (
+        <ProgressCard
+          title="Testing connections"
+          message={
+            testingMode === "provider"
+              ? "Testing every connection on this provider"
+              : `Testing all ${testingMode === "oauth" ? "OAuth" : testingMode === "free" ? "Free tier" : "API key"} connections`
+          }
+          section="Results appear below when the run finishes"
+        />
+      )}
+
+      {testResults && (
+        <div
+          className="fixed inset-0 z-[100] flex items-start justify-center px-3 pt-[6vh] sm:pt-[10vh]"
+          onClick={() => setTestResults(null)}
+        >
+          <div className="absolute inset-0 bg-black/70" />
+          <div
+            className="relative bg-surface border border-border rounded-xl w-full max-w-[600px] max-h-[calc(min(100dvh,100svh)-2rem)] overflow-y-auto overscroll-contain shadow-[var(--shadow-elev)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-border bg-surface rounded-t-xl">
+              <h3 className="font-semibold text-text-main text-sm">Test Results</h3>
+              <button
+                type="button"
+                onClick={() => setTestResults(null)}
+                className="p-1 rounded-sm hover:bg-surface-2 text-text-muted hover:text-text-main transition-colors"
+                aria-label="Close test results"
+              >
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <div className="p-5">
+              <ProviderTestResultsView results={testResults} />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProviderCard({
+  providerId,
+  provider,
+  stats,
+  authType,
+  onToggle,
+  isCompatibleOverride,
+  isAnthropicCompatibleOverride,
+}) {
+  const { connected, error, errorCode, errorTime, allDisabled } = stats;
+  const isNoAuth = !!provider.noAuth;
+  const isCompatible = isCompatibleOverride ?? providerId.startsWith(OPENAI_COMPATIBLE_PREFIX);
+  const isAnthropicCompatible = isAnthropicCompatibleOverride ?? providerId.startsWith(ANTHROPIC_COMPATIBLE_PREFIX);
+
+  // Only Custom Compatible nodes can be Moonshot Compatible
+  const isMoonshot =
+    isCompatible &&
+    (provider.brand === "moonshot" ||
+      providerId.startsWith("moonshot-") ||
+      /moonshot|kimi/i.test(provider.name || ""));
+
+  // Custom compatible tiles draw their frame in the theme accent. A disabled one
+  // goes neutral so the grid does not read as switched on; built-in brands keep
+  // their own colour whether or not they are enabled.
+  const isCustomCompatible = isCompatible || isAnthropicCompatible;
+  const mutedAccent = allDisabled && isCustomCompatible;
+
+  const getIconPath = () => {
+    const customLogo = getCustomLogo(provider);
+    if (customLogo) return customLogo;
+    if (isMoonshot)
+      return "/providers/custom-moonshot.svg";
+    if (isCompatible)
+      return "/providers/custom-openai.svg";
+    if (isAnthropicCompatible) return "/providers/custom-anthropic.svg";
+    return getProviderIconSrc(provider.id) || `/providers/${provider.id}.png`;
+  };
+
+  const typeLabel = isMoonshot
+    ? "MoonshotAI Compatible"
+    : isCompatible
+      ? (provider.apiType === "responses" ? "OpenAI Responses" : "OpenAI Compatible")
+      : isAnthropicCompatible
+        ? "Anthropic Compatible"
+        : authType === "oauth"
+          ? "OAuth 2.0"
+          : authType === "free"
+            ? "Free / Public"
+            : authType === "cookie"
+              ? "Session Cookie"
+              : "API Key";
+
+  const hasActive = !allDisabled && (connected > 0 || isNoAuth);
+
+  return (
+    <Link href={`/dashboard/providers/${providerId}`} prefetch={false} className="group min-w-0 block h-full rounded-xl">
+      <div
+        className={cn(
+          "relative flex flex-col justify-between h-full min-h-[110px] p-3.5 rounded-xl border transition-[border-color,background-color,translate] duration-200 overflow-hidden hover:border-primary/50 hover:bg-surface-2 motion-safe:hover:-translate-y-px group-focus-visible:border-primary/50 group-focus-visible:bg-surface-2",
+          allDisabled
+            ? "border-border-subtle bg-transparent shadow-none"
+            : "bg-surface border-border shadow-[var(--shadow-elev)]"
+        )}
+      >
+        {hasActive && (
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-primary shadow-[0_0_8px_var(--color-primary)]"
+          />
+        )}
+        {/* Top row: Icon + Name + Protocol + Toggle */}
+        <div className="flex items-start justify-between gap-3 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={cn(
+                "size-9 sm:size-10 shrink-0 rounded-md border bg-surface-2 flex items-center justify-center p-1.5 transition-all duration-200 motion-safe:group-hover:scale-105 shadow-xs",
+                allDisabled && "opacity-60 group-hover:opacity-100 group-focus-visible:opacity-100"
+              )}
+              style={{
+                borderColor: mutedAccent
+                  ? "var(--color-border, #e5e7eb)"
+                  : isCustomCompatible
+                    ? "var(--color-primary, #E56A4A)"
+                    : provider.color ? `${provider.color}55` : undefined,
+              }}
+            >
+              <ProviderIcon
+                src={getIconPath()}
+                alt={provider.name}
+                size={24}
+                className="object-contain max-w-full max-h-full drop-shadow-sm"
+                fallbackText={provider.textIcon || provider.id.slice(0, 2).toUpperCase()}
+                fallbackColor={provider.color}
+              />
+            </div>
+            <div className="min-w-0">
+              <h3
+                className={cn(
+                  "truncate font-semibold text-[15px] transition-colors",
+                  allDisabled
+                    ? "text-text-muted group-hover:text-text-main group-focus-visible:text-text-main"
+                    : "text-text-main"
+                )}
+              >
+                {provider.name}
+              </h3>
+              <span className="mt-0.5 block truncate text-[11px] font-medium text-text-muted" title={typeLabel}>
+                {typeLabel}
+              </span>
+            </div>
+          </div>
+
+          {/* Toggle */}
+          {(stats.total > 0 || isNoAuth) && (
+            <div
+              className="shrink-0"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onToggle(!allDisabled ? false : true);
+              }}
+            >
+              <Toggle
+                size="sm"
+                checked={!allDisabled}
+                onChange={() => {}}
+                title={allDisabled ? "Enable provider" : "Disable provider"}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Bottom row: Status */}
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+            {allDisabled ? (
+              <Badge variant="default" size="lg" className="border-0 font-semibold">
+                <span className="flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">pause_circle</span>
+                  Disabled
+                </span>
+              </Badge>
+            ) : isNoAuth ? (
+              <Badge variant={provider.statusBadge?.variant || "success"} size="md" dot className="border-0 font-semibold">
+                {provider.statusBadge?.label || "Ready"}
+              </Badge>
+            ) : (
+              <>
+                {getStatusDisplay(connected, error, errorCode)}
+                {errorTime && <span className="text-text-muted text-[10px] font-mono">{errorTime}</span>}
+              </>
+            )}
+          </div>
+
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+ProviderCard.propTypes = {
+  providerId: PropTypes.string.isRequired,
+  provider: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    color: PropTypes.string,
+    textIcon: PropTypes.string,
+  }).isRequired,
+  stats: PropTypes.shape({
+    connected: PropTypes.number,
+    error: PropTypes.number,
+    errorCode: PropTypes.string,
+    errorTime: PropTypes.string,
+  }).isRequired,
+  authType: PropTypes.string,
+  onToggle: PropTypes.func,
+  isCompatibleOverride: PropTypes.bool,
+  isAnthropicCompatibleOverride: PropTypes.bool,
+};
+
+function ApiKeyProviderCard(props) {
+  return <ProviderCard {...props} />;
+}
+
+ApiKeyProviderCard.propTypes = ProviderCard.propTypes;
+
+function ProviderTestResultsView({ results }) {
+  if (results.error && !results.results) {
+    return (
+      <div className="text-center py-6">
+        <span className="material-symbols-outlined text-danger text-[32px] mb-2 block">
+          error
+        </span>
+        <p className="text-sm text-danger">{results.error}</p>
+      </div>
+    );
+  }
+
+  const { summary, mode } = results;
+  const items = results.results || [];
+  const modeLabel =
+    {
+      oauth: "OAuth",
+      free: "Free",
+      apikey: "API Key",
+      provider: "Provider",
+      all: "All",
+    }[mode] || mode;
+
+  return (
+    <div className="flex min-w-0 flex-col gap-3">
+      {summary && (
+        <div className="flex flex-wrap items-center gap-2 text-xs mb-1 sm:gap-3">
+          <span className="text-text-muted">{modeLabel} Test</span>
+          <span className="px-2 py-0.5 rounded bg-success-bg text-success font-medium">
+            {summary.passed} passed
+          </span>
+          {summary.failed > 0 && (
+            <span className="px-2 py-0.5 rounded bg-danger-bg text-danger font-medium">
+              {summary.failed} failed
+            </span>
+          )}
+          <span className="text-text-muted sm:ml-auto">
+            {summary.total} tested
+          </span>
+        </div>
+      )}
+      {items.map((r, i) => (
+        <div
+          key={r.connectionId || i}
+          className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs sm:flex-nowrap"
+        >
+          <span
+            className={`material-symbols-outlined text-[16px] ${r.valid ? "text-success" : "text-danger"}`}
+          >
+            {r.valid ? "check_circle" : "error"}
+          </span>
+          <div className="min-w-0 flex-[1_1_160px]">
+            <span className="block truncate font-medium text-text-main sm:inline">
+              {r.connectionName}
+            </span>
+            <span className="block truncate text-text-muted sm:ml-1.5 sm:inline">
+              ({r.provider})
+            </span>
+          </div>
+          {r.latencyMs !== undefined && (
+            <span className="shrink-0 text-text-muted font-mono tabular-nums">
+              {r.latencyMs}ms
+            </span>
+          )}
+          <span
+            className={`shrink-0 text-[10px] uppercase font-bold px-1.5 py-0.5 rounded ${
+              r.valid
+                ? "bg-success-bg text-success"
+                : "bg-danger-bg text-danger"
+            }`}
+          >
+            {r.valid ? "OK" : r.diagnosis?.type || "ERROR"}
+          </span>
+        </div>
+      ))}
+      {items.length === 0 && (
+        <div className="text-center py-4 text-text-muted text-sm">
+          No active connections found for this group.
+        </div>
+      )}
+    </div>
+  );
+}
+
+ProviderTestResultsView.propTypes = {
+  results: PropTypes.shape({
+    mode: PropTypes.string,
+    results: PropTypes.array,
+    summary: PropTypes.shape({
+      total: PropTypes.number,
+      passed: PropTypes.number,
+      failed: PropTypes.number,
+    }),
+    error: PropTypes.string,
+  }).isRequired,
+};

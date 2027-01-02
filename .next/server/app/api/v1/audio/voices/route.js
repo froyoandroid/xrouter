@@ -1,0 +1,12 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/v1/audio/voices/route.js")
+R.c("server/chunks/[root-of-the-server]__1w7l52q7k6-8v._.js")
+R.c("server/chunks/src_shared_constants_providers_11vlisyl0vx4w.js")
+R.c("server/chunks/open-sse_config_runtimeConfig_1vnz555pjdhfd.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/open-sse_0vnzed2muv68g._.js")
+R.c("server/chunks/_0b7i2imyx8y-k._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/open-sse_0r88pyoknlc_f._.js")
+R.c("server/chunks/_next-internal_server_app_api_v1_audio_voices_route_actions_mjs_0jiy_iuqygbzi._.js")
+R.m(654963)
+module.exports=R.m(654963).exports

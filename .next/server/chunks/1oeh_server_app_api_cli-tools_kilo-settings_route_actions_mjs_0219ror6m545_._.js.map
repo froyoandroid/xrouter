@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../.next-internal/server/app/api/cli-tools/kilo-settings/route/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {DELETE as '009951fa195651387b239538834a8c5f6d5771fd6b'} from 'ACTIONS_MODULE0'\nexport {GET as '40923e5dd5301bfe75f094b61371756dff94ab901f'} from 'ACTIONS_MODULE0'\nexport {POST as '40e7e5d1bc49cd5d5653fc3cc5a2fd92838f9d3e19'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 219}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

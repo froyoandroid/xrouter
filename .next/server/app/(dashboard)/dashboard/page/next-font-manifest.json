@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/(dashboard)/dashboard/page": [
+      "static/media/Geist_Variable-s.p.268jyhz2b6sa1.woff2",
+      "static/media/GeistMono_Variable.p.23cu1et_81sfl.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

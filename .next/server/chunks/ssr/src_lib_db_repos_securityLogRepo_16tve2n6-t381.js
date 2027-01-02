@@ -1,0 +1,16 @@
+module.exports=[885723,a=>{"use strict";var b=a.i(471506);let c=[{pattern:/\b(select|insert|drop|union|or\s+1\s*=\s*1|sleep\(|benchmark\()/i,label:"SQL injection attempt"},{pattern:/<script|javascript:|onerror\s*=|onload\s*=/i,label:"Script injection attempt"},{pattern:/\.\.\/|%2e%2e|%252e|\/etc\/passwd|\/proc\/self|win\.ini/gi,label:"Path traversal attempt"},{pattern:/\.\.(?:git|env|aws|ssh)|id_rsa|\.npmrc/gi,label:"Secret file probe"},{pattern:/(?:^|\/)\.env\b/gi,label:"Secret file probe"},{pattern:/authorization|x-api-key|cookie|passwd|password/gi,label:"Auth material probe"}];a.s(["f",0,async function(d){let e=function(a={}){return{at:a.at||new Date().toISOString(),type:String(a.type||"unknown").slice(0,40),severity:["info","warn","critical"].includes(a.severity)?a.severity:"info",ip:String(a.ip||"unknown").slice(0,64),actor:String(a.actor||"").slice(0,120),method:String(a.method||"").toUpperCase().slice(0,8),path:String(a.path||"").slice(0,300),status:Number(a.status)||0,detail:String(a.detail||"").slice(0,400),userAgent:String(a.userAgent||"").slice(0,200)}}(d);if(e.ip&&"unknown"!==e.ip&&"127.0.0.1"!==e.ip&&!e.ip.startsWith("::ffff:127.0.0.1")){var f;let b,d,g,h,i,j,k=(b=String((f=e).path||""),d=String(f.detail||""),g=`${b} ${d}`,h=String(f.type||""),i=/^(login|apikey_login|apikey_logout|logout)/.test(h)?b:g,(j=c.find(a=>(a.pattern.lastIndex=0,a.pattern.test(i))))?{level:"critical",label:j.label}:"critical"===f.severity?{level:"critical",label:d||"Security-critical action"}:"login_failed"===f.type||401===f.status||403===f.status?{level:"warn",label:"login_failed"===f.type?"Failed sign-in":"Refused request"}:"login_default_password"===f.type||/default password|mustChangePassword/i.test(d)?{level:"critical",label:"Signed in with the published default password"}:"login_success"===f.type||"apikey_login_success"===f.type?{level:"info",label:"apikey_login_success"===f.type?"Signed in with an API key":"Password sign-in"}:"logout"===f.type||"apikey_logout"===f.type?{level:"info",label:"Signed out"}:"permission_denied"===f.type?{level:"warn",label:"Refused request"}:"key_created"===f.type||"key_deleted"===f.type||"settings_changed"===f.type?{level:"info",label:f.detail||"Administrative change"}:{level:"info",label:f.detail||f.type});if("probe"===k.category||e.type?.includes("probe")||"critical"===e.severity)try{let{recordProbeViolation:b}=await a.A(871709);b(e.ip,k.label||e.type||"Malicious probe")}catch{}}try{let a=await (0,b.getAdapter)();a.run(`CREATE TABLE IF NOT EXISTS securityEvents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at TEXT NOT NULL,
+    type TEXT NOT NULL,
+    severity TEXT NOT NULL,
+    ip TEXT NOT NULL,
+    actor TEXT,
+    method TEXT,
+    path TEXT,
+    status INTEGER,
+    detail TEXT,
+    userAgent TEXT
+  )`),a.run("CREATE INDEX IF NOT EXISTS idx_security_events_at ON securityEvents(at DESC)"),a.run("CREATE INDEX IF NOT EXISTS idx_security_events_severity ON securityEvents(severity)"),a.run(`INSERT INTO securityEvents(at, type, severity, ip, actor, method, path, status, detail, userAgent)
+       VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,[e.at,e.type,e.severity,e.ip,e.actor,e.method,e.path,e.status,e.detail,e.userAgent])}catch(a){console.error("[security-log] write failed:",a&&a.message)}return e}])}];
+
+//# sourceMappingURL=src_lib_db_repos_securityLogRepo_16tve2n6-t381.js.map

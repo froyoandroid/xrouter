@@ -1,0 +1,3 @@
+module.exports=[114386,a=>{"use strict";var b=a.i(363232),c=a.i(503653),d=a.i(497989);class e extends b.f{constructor(){super("kimi")}withPlatformTransport(a){if(a?.authType!=="apikey"||!(0,d.s)(a.apiKey))return a;let b=a.runtimeTransport||this.config,e=d.f[b.format||c.J.CLAUDE];return e?{...a,runtimeTransport:{...b,baseUrl:e,urlSuffix:void 0,auth:{...b.auth,hooks:[]}}}:a}buildUrl(a,b,c=0,d=null){return super.buildUrl(a,b,c,this.withPlatformTransport(d))}buildHeaders(a,b=!0,c,d,e=null){return super.buildHeaders(this.withPlatformTransport(a),b,c,d,e)}}a.s(["KimiExecutor",0,e,"default",0,e])}];
+
+//# sourceMappingURL=open-sse_executors_kimi_067jxow4ce_ao.js.map

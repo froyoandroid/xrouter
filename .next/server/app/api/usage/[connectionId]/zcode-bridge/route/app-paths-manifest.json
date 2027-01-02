@@ -1,0 +1,3 @@
+{
+  "/api/usage/[connectionId]/zcode-bridge/route": "app/api/usage/[connectionId]/zcode-bridge/route.js"
+}

@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cli-tools/hermes-profiles/route.js")
+R.c("server/chunks/[root-of-the-server]__1ncsnuintjpsr._.js")
+R.c("server/chunks/src_app_api_cli-tools_hermes-settings_hermesProfiles_0l2bb4xbus7xm.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@edge-runtime_cookies_index_03l45n-uz3kdi.js")
+R.c("server/chunks/_1c19pu5t-ln_-._.js")
+R.c("server/chunks/[root-of-the-server]__0gr2y-unszjtg._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/1oeh_server_app_api_cli-tools_hermes-profiles_route_actions_mjs_1l8v311h0xisk._.js")
+R.m(191310)
+module.exports=R.m(191310).exports

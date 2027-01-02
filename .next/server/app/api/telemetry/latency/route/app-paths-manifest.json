@@ -1,0 +1,3 @@
+{
+  "/api/telemetry/latency/route": "app/api/telemetry/latency/route.js"
+}

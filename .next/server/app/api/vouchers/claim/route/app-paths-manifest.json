@@ -1,0 +1,3 @@
+{
+  "/api/vouchers/claim/route": "app/api/vouchers/claim/route.js"
+}

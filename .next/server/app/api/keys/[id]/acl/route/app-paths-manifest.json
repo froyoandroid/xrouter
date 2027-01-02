@@ -1,0 +1,3 @@
+{
+  "/api/keys/[id]/acl/route": "app/api/keys/[id]/acl/route.js"
+}

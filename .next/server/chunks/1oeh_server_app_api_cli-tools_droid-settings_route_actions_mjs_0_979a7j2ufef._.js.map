@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 40}, "map": {"version":3,"sources":["../../../.next-internal/server/app/api/cli-tools/droid-settings/route/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {DELETE as '0063eb875591d4938afba18800c6b1a53655cba064'} from 'ACTIONS_MODULE0'\nexport {POST as '4041eaf1fc415f76480d7b58bbf950e5f666c67770'} from 'ACTIONS_MODULE0'\nexport {GET as '40a75b3ba962b14ce0ebc12ef19dd0263d9953fe0b'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 221}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

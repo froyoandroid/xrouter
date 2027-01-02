@@ -1,0 +1,35 @@
+{
+  "node": {
+    "405ae1d349b69b81149d1edf5f205d3887f541cd12": {
+      "workers": {
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js"
+    },
+    "4061e16f4b5703999604d6e9fe654663c4b58a08d7": {
+      "workers": {
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js"
+    },
+    "40dc1dad4a8f144ee26b808638e5e32a5896a2676c": {
+      "workers": {
+        "app/api/cli-tools/hermes-settings/route": {
+          "moduleId": 955293,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/hermes-settings/route.js"
+    }
+  },
+  "edge": {}
+}

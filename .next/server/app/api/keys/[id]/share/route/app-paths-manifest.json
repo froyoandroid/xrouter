@@ -1,0 +1,3 @@
+{
+  "/api/keys/[id]/share/route": "app/api/keys/[id]/share/route.js"
+}

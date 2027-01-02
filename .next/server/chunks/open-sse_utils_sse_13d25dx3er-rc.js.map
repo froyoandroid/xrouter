@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 40}, "map": {"version":3,"sources":["../../../open-sse/utils/sse.js"],"sourcesContent":["import { SSE_DATA_PREFIX } from \"./sseConstants.js\";\n\nexport function sseChunk(data) {\n  return `${SSE_DATA_PREFIX} ${JSON.stringify(data)}\\n\\n`;\n}\n\n\n// Build OpenAI chat.completion.chunk SSE frame. Key order: id, object, created, model, choices.\nexport function chatChunkSse({ id, created, model, delta, finishReason = null }) {\n  return sseChunk({\n    id,\n    object: \"chat.completion.chunk\",\n    created,\n    model,\n    choices: [{ index: 0, delta, finish_reason: finishReason }],\n  });\n}\n"],"names":["sseChunk","data","JSON","stringify","chatChunkSse","id","created","model","delta","finishReason","object","choices","index","finish_reason"],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA,QAEO,SAASA,EAASC,CAAI,EAC3B,MAAO,CAAA,EAAG,EAAA,CAAe,CAAC,CAAC,EAAEC,KAAKC,SAAS,CAACF,MAAM;AAAA;AAAI,CAAC,AACzD,oBAIO,SAASG,AAAa,IAAEC,CAAE,SAAEC,CAAO,CAAEC,OAAK,OAAEC,CAAK,cAAEC,EAAe,IAAI,CAAE,EAC7E,OAAOT,EAAS,IACdK,EACAK,OAAQ,gCACRJ,QACAC,EACAI,QAAS,CAAC,CAAEC,MAAO,QAAGJ,EAAOK,cAAeJ,CAAa,EAAE,AAC7D,EACF"}},
+    {"offset": {"line": 2, "column": 197}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

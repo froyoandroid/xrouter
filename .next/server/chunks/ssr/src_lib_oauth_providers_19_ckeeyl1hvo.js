@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[809637,a=>{return a.a(async(b,c)=>{try{var d=a.i(819378),e=a.i(386074),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["exchangeTokens",()=>e.exchangeTokens,"fetchKiroProfileArn",()=>e.fetchKiroProfileArn,"generateAuthData",()=>e.generateAuthData]),c()}catch(a){c(a)}},!1)},819378,a=>{return a.a(async(b,c)=>{try{var d=a.i(785779),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
+
+//# sourceMappingURL=src_lib_oauth_providers_19_ckeeyl1hvo.js.map

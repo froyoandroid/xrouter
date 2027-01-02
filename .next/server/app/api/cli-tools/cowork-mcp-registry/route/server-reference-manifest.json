@@ -1,0 +1,15 @@
+{
+  "node": {
+    "40741cee81d723e71eb05ab8610d2b70cb5964f190": {
+      "workers": {
+        "app/api/cli-tools/cowork-mcp-registry/route": {
+          "moduleId": 831117,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/cowork-mcp-registry/route.js"
+    }
+  },
+  "edge": {}
+}

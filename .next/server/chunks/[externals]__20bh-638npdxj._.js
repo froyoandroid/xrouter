@@ -1,0 +1,3 @@
+module.exports=[254799,(a,b,c)=>{b.exports=a.x("crypto",()=>require("crypto"))},270406,(a,b,c)=>{b.exports=a.x("next/dist/compiled/@opentelemetry/api",()=>require("next/dist/compiled/@opentelemetry/api"))},193695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},81111,(a,b,c)=>{b.exports=a.x("node:stream",()=>require("node:stream"))},814747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))}];
+
+//# sourceMappingURL=%5Bexternals%5D__20bh-638npdxj._.js.map

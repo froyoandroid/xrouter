@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/mcp/[plugin]/message": {},
+    "/api/mcp/[plugin]/sse": {},
+    "/api/pxpipe/install": {
+      "maxDuration": 300
+    },
+    "/api/pxpipe/start": {
+      "maxDuration": 300
+    },
+    "/api/tunnel/tailscale-install": {},
+    "/api/v1/audio/transcriptions": {
+      "maxDuration": 300
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../src/instrumentation.js"],"sourcesContent":["export async function register() {\n  if (process.env.NEXT_RUNTIME === \"nodejs\") {\n    const { initConsoleLogCapture } = await import(\"@/lib/consoleLogBuffer\");\n    initConsoleLogCapture();\n\n    // Server-only: lets capabilities.js read the synced catalog without pulling\n    // node:fs into the dashboard's browser bundle.\n    const { installCatalogSource } = await import(\"open-sse/providers/catalogOverride.js\");\n    await installCatalogSource();\n\n    // Server-only: the caps a user declared for a custom model live in the\n    // database; handed to capabilities.js the same way.\n    const { installCustomCapsSource } = await import(\"open-sse/providers/customCapsOverride.js\");\n    await installCustomCapsSource();\n\n    // Server-only: live CodeBuddy model metadata from /v3/config overlays the\n    // static capabilities/levels tables; warm it in the background so chat\n    // requests (which never hit /v1/models) see current limits too.\n    const { installCodeBuddyMetadataSource, refreshCodeBuddyMetadataFromDb } =\n      await import(\"open-sse/providers/codebuddyMetadataOverride.js\");\n    installCodeBuddyMetadataSource();\n    refreshCodeBuddyMetadataFromDb().catch(() => {});\n\n    const { startModelCatalogSync } = await import(\"@/lib/modelCatalog/sync.js\");\n    startModelCatalogSync();\n  }\n}\n"],"names":["register","initConsoleLogCapture","installCatalogSource","installCustomCapsSource","installCodeBuddyMetadataSource","refreshCodeBuddyMetadataFromDb","catch","startModelCatalogSync"],"mappings":"kBAAO,eAAeA,EACuB,CACzC,GAAM,uBAAEC,CAAqB,CAAE,CAAG,MAAA,EAAA,CAAA,CAAA,QAClCA,IAIA,GAAM,sBAAEC,CAAoB,CAAE,CAAG,MAAA,EAAA,CAAA,CAAA,OACjC,OAAMA,IAIN,GAAM,yBAAEC,CAAuB,CAAE,CAAG,MAAA,EAAA,CAAA,CAAA,OACpC,OAAMA,IAKN,GAAM,gCAAEC,CAA8B,gCAAEC,CAA8B,CAAE,CACtE,MAAA,EAAA,CAAA,CAAA,QACFD,IACAC,IAAiCC,KAAK,CAAC,KAAO,GAE9C,GAAM,uBAAEC,CAAqB,CAAE,CAAG,MAAA,EAAA,CAAA,CAAA,QAClCA,GACF,CACF"}},
+    {"offset": {"line": 0, "column": 406}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 414}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 533}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 541}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1050}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1058}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1853}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1861}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 2231}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 2239}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 2417}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

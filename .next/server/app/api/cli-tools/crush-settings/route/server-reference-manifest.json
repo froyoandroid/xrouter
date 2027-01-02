@@ -1,0 +1,35 @@
+{
+  "node": {
+    "00ac08d5d9246dce714160b38bb9f2aea843e2f5e3": {
+      "workers": {
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/crush-settings/route.js"
+    },
+    "4044f997f5b902c3998289f1d378b94e234850db07": {
+      "workers": {
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/crush-settings/route.js"
+    },
+    "40b30dda45edc4b2b154660e91d07971f4f28dc6e5": {
+      "workers": {
+        "app/api/cli-tools/crush-settings/route": {
+          "moduleId": 801363,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/crush-settings/route.js"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 40}, "map": {"version":3,"sources":["../../../.next-internal/server/app/api/cli-tools/jcode-settings/route/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {DELETE as '0091c5b692b53aca5a62f66b79c9956488e79016e8'} from 'ACTIONS_MODULE0'\nexport {POST as '4015d53d6d97a77a9065d22804d1ad08cea85daf4b'} from 'ACTIONS_MODULE0'\nexport {GET as '40fb6d4c8a082faa15b60e1676bc4e1747a49b2b5f'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 221}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

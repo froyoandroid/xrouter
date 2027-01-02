@@ -1,0 +1,35 @@
+{
+  "node": {
+    "004ee4001217ba46490dd9fe132e4735d3e26a9a9a": {
+      "workers": {
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/pi-settings/route.js"
+    },
+    "400d0cb6886c509c9c7f9353b34b14102b48916b65": {
+      "workers": {
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/pi-settings/route.js"
+    },
+    "404966be8ab09a4e52872745b0834a1c17111bfeff": {
+      "workers": {
+        "app/api/cli-tools/pi-settings/route": {
+          "moduleId": 727346,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/pi-settings/route.js"
+    }
+  },
+  "edge": {}
+}

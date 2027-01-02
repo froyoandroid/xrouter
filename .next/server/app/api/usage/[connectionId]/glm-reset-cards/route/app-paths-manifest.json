@@ -1,0 +1,3 @@
+{
+  "/api/usage/[connectionId]/glm-reset-cards/route": "app/api/usage/[connectionId]/glm-reset-cards/route.js"
+}

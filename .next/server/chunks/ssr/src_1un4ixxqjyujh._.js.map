@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 53}, "map": {"version":3,"sources":["../../../../src/app/%28dashboard%29/dashboard/cli-tools/components/cliEndpointMatch.js"],"sourcesContent":["// Match a configured CLI base URL against all known endpoints (local/tunnel/tailscale/cloud)\nconst stripTrailingSlash = (s) => (s || \"\").replace(/\\/+$/, \"\");\n\nexport function matchKnownEndpoint(currentUrl, opts = {}) {\n  if (!currentUrl) return false;\n  const url = stripTrailingSlash(currentUrl);\n  const { tunnelPublicUrl, tailscaleUrl, cloudUrl } = opts;\n  if (/localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0/.test(url)) return true;\n  if (tunnelPublicUrl && url.startsWith(stripTrailingSlash(tunnelPublicUrl))) return true;\n  if (tailscaleUrl && url.startsWith(stripTrailingSlash(tailscaleUrl))) return true;\n  if (cloudUrl && url.startsWith(stripTrailingSlash(cloudUrl))) return true;\n  return false;\n}\n"],"names":["stripTrailingSlash","s","replace","matchKnownEndpoint","currentUrl","opts","url","tunnelPublicUrl","tailscaleUrl","cloudUrl","test","startsWith"],"mappings":"AACA,IAAMA,EAAqB,AAACC,GAAM,CAACA,GAAK,EAAE,EAAEC,OAAO,CAAC,OAAQ,eAErD,SAASC,AAAmBC,CAAU,CAAEC,EAAO,CAAC,CAAC,EACtD,GAAI,CAACD,EAAY,OAAO,EACxB,IAAME,EAAMN,EAAmBI,GACzB,iBAAEG,CAAe,cAAEC,CAAY,UAAEC,CAAQ,CAAE,CAAGJ,WAChD,oCAAoCK,IAAI,CAACJ,IACzCC,EAD+C,CAC5BD,EAAIK,IAD+B,MACrB,CAACX,EAAmBO,KACrDC,GAAgBF,EAAIK,SADoD,CAC1C,CAACX,EAAmBQ,GAD6B,EAE/EC,GAAYH,EAAIK,MADkD,IACxC,CAACX,EAD8C,AAC3BS,IAEpD,QAFgE,OAAO"}},
+    {"offset": {"line": 0, "column": 317}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 329}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 371}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 383}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 426}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 438}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 481}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 494}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 523}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

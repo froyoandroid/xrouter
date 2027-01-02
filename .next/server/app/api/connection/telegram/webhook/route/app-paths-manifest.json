@@ -1,0 +1,3 @@
+{
+  "/api/connection/telegram/webhook/route": "app/api/connection/telegram/webhook/route.js"
+}

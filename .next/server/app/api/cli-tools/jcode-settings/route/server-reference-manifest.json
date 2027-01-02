@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0091c5b692b53aca5a62f66b79c9956488e79016e8": {
+      "workers": {
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js"
+    },
+    "4015d53d6d97a77a9065d22804d1ad08cea85daf4b": {
+      "workers": {
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js"
+    },
+    "40fb6d4c8a082faa15b60e1676bc4e1747a49b2b5f": {
+      "workers": {
+        "app/api/cli-tools/jcode-settings/route": {
+          "moduleId": 175270,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/jcode-settings/route.js"
+    }
+  },
+  "edge": {}
+}

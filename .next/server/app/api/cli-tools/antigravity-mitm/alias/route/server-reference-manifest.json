@@ -1,0 +1,25 @@
+{
+  "node": {
+    "401538ee68e7f7eed65b65a162bfcc9a4f38e32c8c": {
+      "workers": {
+        "app/api/cli-tools/antigravity-mitm/alias/route": {
+          "moduleId": 807880,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/antigravity-mitm/alias/route.js"
+    },
+    "40ee62b330157a573c1d3d7588d5f73cce1ca34de7": {
+      "workers": {
+        "app/api/cli-tools/antigravity-mitm/alias/route": {
+          "moduleId": 807880,
+          "async": false
+        }
+      },
+      "exportedName": "PUT",
+      "filename": "src/app/api/cli-tools/antigravity-mitm/alias/route.js"
+    }
+  },
+  "edge": {}
+}

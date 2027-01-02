@@ -1,0 +1,3 @@
+{
+  "/api/settings/database/jobs/[jobId]/route": "app/api/settings/database/jobs/[jobId]/route.js"
+}

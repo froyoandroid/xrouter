@@ -1,0 +1,3 @@
+module.exports=[662318,a=>{"use strict";var b=a.i(363232),c=a.i(173095);class d extends b.f{constructor(){super("xiaomi-tokenplan")}buildUrl(a,b,d=0,e=null){let f=(0,c.L)(e);return e?.runtimeTransport?.format==="claude"?`${f.replace(/\/v1\/?$/,"")}/anthropic/v1/messages`:`${f}/chat/completions`}}a.s(["XiaomiTokenplanExecutor",0,d])}];
+
+//# sourceMappingURL=open-sse_executors_xiaomi-tokenplan_121plyg8uay3w.js.map

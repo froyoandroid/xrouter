@@ -1,0 +1,5 @@
+module.exports=[(()=>{"use strict";return[649714,a=>{a.s(["B",0,{USER:"user",ASSISTANT:"assistant",TOOL:"tool",SYSTEM:"system",DEVELOPER:"developer"},"M",0,{USER:"user",MODEL:"model"}])},561641,a=>{var b=a.i(370111);function c(a){return`${b.K} ${JSON.stringify(a)}
+
+`}a.s(["D",0,c,"X",0,function({id:a,created:b,model:d,delta:e,finishReason:f=null}){return c({id:a,object:"chat.completion.chunk",created:b,model:d,choices:[{index:0,delta:e,finish_reason:f}]})}])},370111,a=>{a.s(["A",0,{"Content-Type":"text/event-stream","Cache-Control":"no-cache",Connection:"keep-alive","Access-Control-Allow-Origin":"*"},"I",0,{"Content-Type":"text/event-stream","Cache-Control":"no-cache","X-Accel-Buffering":"no"},"J",0,"application/json","K",0,"data:","N",0,{"Content-Type":"text/event-stream","Cache-Control":"no-cache",Connection:"keep-alive"},"V",0,"text/event-stream","s",0,"data: [DONE]\n\n","x",0,"[DONE]"])}]})(),921517,(a,b,c)=>{b.exports=a.x("http",()=>require("http"))},901259,a=>{a.v(a=>Promise.resolve().then(()=>a(925328)))},755004,(a,b,c)=>{b.exports=a.x("tls",()=>require("tls"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0q2mkqx0gq25r._.js.map

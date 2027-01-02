@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 46}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 89}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 101}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 143}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 155}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 198}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 210}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 252}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 264}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 307}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 319}, "map": {"version":3,"sources":["../../../../src/shared/utils/connectionStatus.js"],"sourcesContent":["export function getStatusVariant(isActive, effectiveStatus) {\n  if (isActive === false) return \"default\";\n  if (effectiveStatus === \"active\" || effectiveStatus === \"success\") return \"success\";\n  if (effectiveStatus === \"error\" || effectiveStatus === \"expired\" || effectiveStatus === \"unavailable\") return \"error\";\n  return \"default\";\n}\n\n/**\n * Identify providers that have connections configured, but ALL of them are deactivated (isActive === false).\n * Providers with 0 connections (e.g. keyless local nodes) are NOT considered deactivated.\n * @param {Array<{provider: string, isActive?: boolean}>} connections\n * @returns {Set<string>} Set of deactivated provider IDs\n */\nexport function getDeactivatedProviderIds(connections) {\n  const byProvider = {};\n  for (const c of connections || []) {\n    if (!c?.provider) continue;\n    if (!byProvider[c.provider]) byProvider[c.provider] = { total: 0, active: 0 };\n    byProvider[c.provider].total += 1;\n    if (c.isActive !== false) byProvider[c.provider].active += 1;\n  }\n  const deactivated = new Set();\n  for (const [provider, stats] of Object.entries(byProvider)) {\n    if (stats.total > 0 && stats.active === 0) {\n      deactivated.add(provider);\n    }\n  }\n  return deactivated;\n}\n"],"names":["getStatusVariant","isActive","effectiveStatus","getDeactivatedProviderIds","connections","byProvider","c","provider","total","active","deactivated","Set","stats","Object","entries","add"],"mappings":"WAaO,SAASG,AAA0BC,CAAW,EACnD,IAAMC,EAAa,CAAC,EACpB,IAAK,IAAMC,KAAKF,GAAe,EAAE,CAAE,AAC5BE,GAAGC,UAAU,CACd,AAACF,CAAU,CAACC,EAAEC,QAAQ,CAAC,GAAEF,CAAU,CAACC,EAAEC,QAAQ,CAAC,CAAG,CAAEC,MAAO,EAAGC,OAAQ,CAAE,CAAA,EAC5EJ,CAAU,CAACC,EAAEC,QAAQ,CAAC,CAACC,KAAK,EAAI,GACb,IAAfF,EAAEL,QAAQ,GAAYI,CAAU,CAACC,EAAEC,QAAQ,CAAC,CAACE,MAAM,EAAI,CAAA,GAE7D,IAAMC,EAAc,IAAIC,IACxB,IAAK,GAAM,CAACJ,EAAUK,EAAM,GAAIC,OAAOC,OAAO,CAACT,GACzCO,EAAMJ,KAAK,CAAG,CADwC,EAClB,GAAG,CAApBI,EAAMH,MAAM,EACjCC,EAAYK,GAAG,CAACR,GAGpB,OAAOG,CACT,QA5BO,SAASV,AAAiBC,CAAQ,CAAEC,CAAe,QACxD,CAAiB,IAAbD,EAA2B,CAAP,SACA,WAApBC,GAAoD,WAAW,CAA/BA,EAAsC,UACtEA,AAAoB,aAA+B,YAApBA,GAAqD,eAAe,CAAnCA,EAA0C,QACvG,SACT"}},
+    {"offset": {"line": 0, "column": 740}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

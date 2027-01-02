@@ -1,0 +1,45 @@
+{
+  "node": {
+    "400aa0121479ad06466c8ba1117e3080c45ec41ffd": {
+      "workers": {
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js"
+    },
+    "407e2c5e91577523413f768c1ea0c5cb2e1bc98e83": {
+      "workers": {
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js"
+    },
+    "409d0b58abb6d1fe057e6f841491de328e228f90cf": {
+      "workers": {
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "exportedName": "PATCH",
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js"
+    },
+    "40cc7f0c84113ab4fd4fa7a9d4536613a1a9ee25e9": {
+      "workers": {
+        "app/api/cli-tools/opencode-settings/route": {
+          "moduleId": 330040,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/opencode-settings/route.js"
+    }
+  },
+  "edge": {}
+}

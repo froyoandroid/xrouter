@@ -1,0 +1,35 @@
+{
+  "node": {
+    "00f9d08c0e627c38e142f22d5b0a41554d49c3bd4f": {
+      "workers": {
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "exportedName": "DELETE",
+      "filename": "src/app/api/cli-tools/forge-settings/route.js"
+    },
+    "400e78204ccf2cf445fb9b9fdeb010e5c7815cc2d3": {
+      "workers": {
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "exportedName": "GET",
+      "filename": "src/app/api/cli-tools/forge-settings/route.js"
+    },
+    "4054afedfc279d87894316cf5f09489a562e3a1ee0": {
+      "workers": {
+        "app/api/cli-tools/forge-settings/route": {
+          "moduleId": 968573,
+          "async": false
+        }
+      },
+      "exportedName": "POST",
+      "filename": "src/app/api/cli-tools/forge-settings/route.js"
+    }
+  },
+  "edge": {}
+}
